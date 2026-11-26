@@ -27,16 +27,17 @@
 
   <style>
     :root {
-      /* Garhwal Pigment Harmony — Warm Himalayan Parchment (Default Light Mode) */
+      /* Garhwal Frosted Acrylic (Light Mode Default) */
       --bg: #FAF6EE;
-      --bg-gradient: radial-gradient(circle at 12% 8%, rgba(184, 29, 66, 0.06), transparent 44%),
-                     radial-gradient(circle at 88% 14%, rgba(194, 125, 44, 0.08), transparent 40%),
-                     radial-gradient(circle at 50% 88%, rgba(42, 111, 123, 0.05), transparent 50%);
-      --surface: rgba(255, 253, 248, 0.76);
+      --bg-gradient: radial-gradient(circle at 12% 8%, rgba(184, 29, 66, 0.10), transparent 42%),
+                     radial-gradient(circle at 88% 14%, rgba(194, 125, 44, 0.12), transparent 40%),
+                     radial-gradient(circle at 50% 88%, rgba(42, 111, 123, 0.09), transparent 50%);
+      --surface: rgba(255, 253, 248, 0.58);
       --surface-solid: #FFFDF8;
-      --surface-hover: rgba(255, 254, 251, 0.96);
+      --surface-hover: rgba(255, 254, 251, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.55);
       --ink: #171A24;
-      --ink-muted: #545A6B;
+      --ink-muted: #505668;
       --crimson: #B81D42;       /* Buransh Rhododendron */
       --crimson-soft: rgba(184, 29, 66, 0.09);
       --crimson-border: rgba(184, 29, 66, 0.28);
@@ -48,9 +49,9 @@
       --teal-soft: rgba(42, 111, 123, 0.10);
       --border: rgba(23, 26, 36, 0.09);
       --border-strong: rgba(23, 26, 36, 0.16);
-      --shadow: 0 10px 30px -12px rgba(23, 26, 36, 0.08);
-      --shadow-hover: 0 18px 42px -12px rgba(184, 29, 66, 0.14);
-      --header-bg: rgba(250, 246, 238, 0.85);
+      --shadow: 0 4px 20px -4px rgba(23, 26, 36, 0.07), inset 0 1px 0 var(--glass-border);
+      --shadow-hover: 0 14px 32px -8px rgba(184, 29, 66, 0.13), inset 0 1px 0 var(--glass-border);
+      --header-bg: rgba(250, 246, 238, 0.72);
       --nanda-opacity: 0.11;
       --nanda-filter: none;
       --nanda-blend: multiply;
@@ -62,18 +63,19 @@
       --font-serif: 'Playfair Display', Georgia, Cambria, serif;
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-      --radius: 14px;
+      --radius: 0.5rem;
     }
 
     body.dark-mode {
       /* Kedarnath Starry Night (Optional Dark Mode) */
       --bg: #0D121F;
-      --bg-gradient: radial-gradient(circle at 14% 10%, rgba(255, 77, 109, 0.10), transparent 44%),
-                     radial-gradient(circle at 86% 16%, rgba(245, 158, 11, 0.08), transparent 42%),
-                     radial-gradient(circle at 50% 85%, rgba(56, 189, 248, 0.06), transparent 50%);
-      --surface: rgba(20, 27, 45, 0.74);
+      --bg-gradient: radial-gradient(circle at 14% 10%, rgba(255, 77, 109, 0.14), transparent 44%),
+                     radial-gradient(circle at 86% 16%, rgba(245, 158, 11, 0.11), transparent 42%),
+                     radial-gradient(circle at 50% 85%, rgba(56, 189, 248, 0.09), transparent 50%);
+      --surface: rgba(20, 27, 45, 0.55);
       --surface-solid: #141B2D;
-      --surface-hover: rgba(26, 35, 58, 0.94);
+      --surface-hover: rgba(28, 37, 62, 0.75);
+      --glass-border: rgba(255, 255, 255, 0.16);
       --ink: #F4F1EA;
       --ink-muted: #A4ACBE;
       --crimson: #FF4D6D;
@@ -85,11 +87,11 @@
       --deodar-soft: rgba(110, 231, 183, 0.11);
       --teal: #38BDF8;
       --teal-soft: rgba(56, 189, 248, 0.12);
-      --border: rgba(255, 255, 255, 0.09);
-      --border-strong: rgba(255, 255, 255, 0.18);
-      --shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.5);
-      --shadow-hover: 0 20px 44px -12px rgba(255, 77, 109, 0.18);
-      --header-bg: rgba(13, 18, 31, 0.85);
+      --border: rgba(255, 255, 255, 0.11);
+      --border-strong: rgba(255, 255, 255, 0.2);
+      --shadow: 0 8px 28px -8px rgba(0, 0, 0, 0.48), inset 0 1px 0 var(--glass-border);
+      --shadow-hover: 0 18px 38px -10px rgba(255, 77, 109, 0.18), inset 0 1px 0 var(--glass-border);
+      --header-bg: rgba(13, 18, 31, 0.72);
       --nanda-opacity: 0.14;
       --nanda-filter: invert(1) brightness(1.1);
       --nanda-blend: screen;
@@ -262,12 +264,57 @@
       top: 0;
       left: 0;
       right: 0;
-      z-index: 40;
+      z-index: 100;
       background: var(--header-bg);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-      transition: background-color 0.45s ease;
+      backdrop-filter: blur(16px) saturate(140%);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      border-bottom: 1px solid var(--glass-border);
+      transition: background-color 0.3s ease-out;
+    }
+
+    /* Expandable Frosted Glass River Volume Popover */
+    .river-audio-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+    .river-popover {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      z-index: 200;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 0.5rem;
+      background: var(--surface-hover);
+      backdrop-filter: blur(18px) saturate(150%);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-hover);
+      min-width: 190px;
+    }
+    .river-audio-wrap:hover .river-popover,
+    .river-audio-wrap.open .river-popover {
+      display: flex;
+    }
+    .river-vol-label, .river-vol-pct {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+      min-width: 28px;
+    }
+    .river-vol-pct {
+      color: var(--crimson);
+      text-align: right;
+      font-weight: 500;
+    }
+    #river-slider {
+      width: 96px;
+      accent-color: var(--crimson);
+      cursor: pointer;
+      height: 4px;
     }
 
     .header-inner {
@@ -376,7 +423,7 @@
     .mobile-menu {
       position: fixed;
       inset: 64px 0 0 0;
-      z-index: 35;
+      z-index: 200;
       background: var(--bg);
       padding: 28px 24px;
       display: none;
@@ -527,19 +574,22 @@
       justify-content: center;
       gap: 8px;
       min-height: 44px;
-      padding: 10px 22px;
-      border-radius: 999px;
+      padding: 12px 22px;
+      border-radius: 0.5rem;
       background: var(--crimson);
       color: #ffffff;
       font-family: var(--font-mono);
       font-size: 0.78rem;
-      font-weight: 500;
-      box-shadow: 0 8px 22px -6px rgba(184, 29, 66, 0.42);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      font-weight: 600;
+      transition: transform 0.2s ease-out, filter 0.2s ease-out, box-shadow 0.2s ease-out;
     }
     .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 28px -6px rgba(184, 29, 66, 0.52);
+      filter: brightness(0.92);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px -4px rgba(23, 26, 36, 0.22);
+    }
+    .btn-primary:active {
+      transform: translateY(1px);
     }
 
     .btn-secondary {
@@ -548,20 +598,24 @@
       justify-content: center;
       gap: 8px;
       min-height: 44px;
-      padding: 10px 22px;
-      border-radius: 999px;
-      border: 1px solid var(--border-strong);
+      padding: 12px 22px;
+      border-radius: 0.5rem;
+      border: 1.5px solid var(--border-strong);
       background: var(--surface);
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(14px);
       color: var(--ink);
       font-family: var(--font-mono);
       font-size: 0.78rem;
-      transition: all 0.2s ease;
+      transition: all 0.2s ease-out;
     }
     .btn-secondary:hover {
       border-color: var(--crimson);
       color: var(--crimson);
-      transform: translateY(-2px);
+      background: var(--crimson-soft);
+      transform: translateY(-1px);
+    }
+    .btn-secondary:active {
+      transform: translateY(1px);
     }
 
     .hero-links {
@@ -881,13 +935,13 @@
     @media (min-width: 768px) {
       .grid-2 { grid-template-columns: repeat(2, 1fr); gap: 20px; }
     }
-    .grid-3 {
+    .grid-asymmetric {
       display: grid;
       grid-template-columns: 1fr;
       gap: 18px;
     }
     @media (min-width: 768px) {
-      .grid-3 { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+      .grid-asymmetric { grid-template-columns: 1.25fr 0.75fr; gap: 20px; }
     }
 
     .sub-heading {
@@ -1208,7 +1262,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 50;
+      z-index: 300;
       background: rgba(23, 26, 36, 0.55);
       backdrop-filter: blur(8px);
       display: none;
@@ -1393,12 +1447,20 @@
       </nav>
 
       <div class="header-actions">
-        <!-- Calm River Audio Toggle -->
-        <button id="river-btn" onclick="toggleRiverAudio()" class="icon-pill" title="Toggle calm flowing river ambient sound">
-          <svg id="river-icon-off" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
-          <svg id="river-icon-on" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-          <span id="river-label">River</span>
-        </button>
+        <!-- Calm River Audio Pill + Expandable Frosted Volume Slider -->
+        <div id="river-audio-wrap" class="river-audio-wrap">
+          <button id="river-btn" onclick="toggleRiverAudio()" class="icon-pill" title="Toggle calm flowing river ambient sound">
+            <svg id="river-icon-off" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+            <svg id="river-icon-on" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            <span id="river-label">River</span>
+          </button>
+
+          <div id="river-popover" class="river-popover" role="region" aria-label="River Volume Control">
+            <span class="river-vol-label">Vol</span>
+            <input id="river-slider" type="range" min="0" max="100" value="15" oninput="setRiverVolume(this.value)" aria-label="River sound volume" />
+            <span id="river-vol-pct" class="river-vol-pct">15%</span>
+          </div>
+        </div>
 
         <!-- Light / Kedarnath Starry Night Toggle -->
         <button id="theme-btn" onclick="toggleTheme()" class="icon-pill" title="Switch Warm Morning / Starry Night" aria-label="Toggle Light or Dark mode">
@@ -2036,7 +2098,7 @@
       </div>
 
       <h3 class="sub-heading">Technical Tooling &amp; Languages</h3>
-      <div class="grid-3">
+      <div class="grid-asymmetric">
         <div class="card">
           <div>
             <h4 class="card-title" style="font-size:1.02rem;">Analysis &amp; Econometrics</h4>
@@ -2065,18 +2127,18 @@
             </div>
           </div>
         </div>
+      </div>
 
-        <div class="card">
-          <div>
-            <h4 class="card-title" style="font-size:1.02rem;">Research &amp; Languages</h4>
-            <div class="pill-wrap">
-              <span class="skill-pill">Google Scholar</span>
-              <span class="skill-pill">LaTeX</span>
-              <span class="skill-pill">English (Fluent)</span>
-              <span class="skill-pill">Hindi (Fluent)</span>
-              <span class="skill-pill">Marathi (Conversational)</span>
-              <span class="skill-pill accent">Garhwali (Native)</span>
-            </div>
+      <div class="card" style="margin-top:18px;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px;">
+          <h4 class="card-title" style="font-size:1.02rem;">Research &amp; Languages</h4>
+          <div class="pill-wrap" style="margin-top:0;">
+            <span class="skill-pill">Google Scholar</span>
+            <span class="skill-pill">LaTeX</span>
+            <span class="skill-pill">English (Fluent)</span>
+            <span class="skill-pill">Hindi (Fluent)</span>
+            <span class="skill-pill">Marathi (Conversational)</span>
+            <span class="skill-pill accent">Garhwali (Native)</span>
           </div>
         </div>
       </div>
@@ -2138,7 +2200,8 @@
             <span>Python Learning Platform</span><span>↗</span>
           </a>
           <button onclick="window.print()" class="social-item" style="border-color:var(--crimson-border); color:var(--crimson); font-weight:500;">
-            <span>Print / Save ATS PDF</span><span>⎙</span>
+            <span>Print / Save ATS PDF</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
           </button>
         </div>
       </div>
@@ -2527,13 +2590,14 @@
     }
 
     // ==========================================
-    // 5. CALM HIMALAYAN RIVER SOUNDSCAPE (24% GAIN)
+    // 5. CALM HIMALAYAN RIVER SOUNDSCAPE (15% DEFAULT + SLIDER)
     // ==========================================
     let riverCtx = null;
     let riverMasterGain = null;
     let riverStarted = false;
     let riverPlaying = false;
     let userMuted = false;
+    let riverVolume = 0.15;
 
     function buildRiverSoundscape() {
       try {
@@ -2635,9 +2699,30 @@
       const now = riverCtx.currentTime;
       riverMasterGain.gain.cancelScheduledValues(now);
       riverMasterGain.gain.setValueAtTime(riverMasterGain.gain.value, now);
-      riverMasterGain.gain.linearRampToValueAtTime(0.24, now + 0.9);
+      riverMasterGain.gain.linearRampToValueAtTime(Math.max(0.0001, riverVolume), now + 0.7);
       riverPlaying = true;
       updateRiverUI();
+    }
+
+    function setRiverVolume(val) {
+      const pct = Math.max(0, Math.min(100, parseInt(val, 10) || 0));
+      riverVolume = pct / 100;
+      const pctEl = document.getElementById('river-vol-pct');
+      if (pctEl) pctEl.textContent = pct + '%';
+
+      if (pct === 0) {
+        userMuted = true;
+        stopRiverAudio();
+        return;
+      }
+      userMuted = false;
+      if (!riverPlaying) {
+        startRiverAudio();
+      } else if (riverCtx && riverMasterGain) {
+        const now = riverCtx.currentTime;
+        riverMasterGain.gain.cancelScheduledValues(now);
+        riverMasterGain.gain.setTargetAtTime(riverVolume, now, 0.08);
+      }
     }
 
     function stopRiverAudio() {
@@ -2651,9 +2736,16 @@
     }
 
     function toggleRiverAudio() {
+      const wrap = document.getElementById('river-audio-wrap');
+      if (wrap) wrap.classList.add('open');
       if (riverPlaying) { userMuted = true; stopRiverAudio(); }
       else { userMuted = false; startRiverAudio(); }
     }
+
+    document.addEventListener('pointerdown', (e) => {
+      const wrap = document.getElementById('river-audio-wrap');
+      if (wrap && !wrap.contains(e.target)) wrap.classList.remove('open');
+    });
 
     function onFirstGesture(e) {
       if (e.target && e.target.closest && e.target.closest('#river-btn')) return;
