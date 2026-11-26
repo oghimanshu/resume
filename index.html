@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Himanshu Gaur — Assistant Professor &amp; Economist</title>
-  <meta name="description" content="Academic portfolio of Himanshu Gaur — Assistant Professor at Pillai College (Autonomous), 2× UGC-NET Qualified Economist, and Researcher. Rooted in the Garhwal Himalayas." />
+  <meta name="description" content="Academic portfolio of Himanshu Gaur — Assistant Professor at SIES (Nerul) College of Arts, Science and Commerce (Autonomous), 2× UGC-NET Qualified Economist, and Researcher. Rooted in the Garhwal Himalayas." />
   <meta name="theme-color" content="#FAF6EE" />
   <link rel="canonical" href="https://oghimanshu.github.io/resume/" />
 
@@ -1238,23 +1238,95 @@
     }
     .animate-in { animation: gentlePop 0.55s cubic-bezier(0.16, 1, 0.3, 1) both; }
 
+    /* Print-Only Clean ATS Resume Sheet */
+    #ats-print-sheet {
+      display: none;
+    }
+
     @media print {
-      body { background: #ffffff !important; color: #111111 !important; }
-      .site-header, .site-footer, .paper-grain, .topo-contours, .nanda-devi-bg, .parallax-mountains, .river-wave-layer, #ambient-canvas, .scroll-progress-track, .floating-top-btn, .aipan-divider, .no-print, .modal-backdrop { display: none !important; }
-      main { padding-top: 0 !important; }
-      section { padding: 18px 0 !important; }
-      .card, .stat-box, .contact-box, .chart-card, .portrait-card {
+      @page {
+        size: A4;
+        margin: 12mm 14mm;
+      }
+      html, body {
         background: #ffffff !important;
-        border: 1px solid #dddddd !important;
-        border-radius: 8px !important;
-        box-shadow: none !important;
+        background-image: none !important;
+        color: #111111 !important;
+        font-family: 'Inter', Arial, sans-serif !important;
+        font-size: 9.5pt !important;
+        line-height: 1.42 !important;
+        height: auto !important;
+        overflow: visible !important;
+      }
+      main, .site-header, .site-footer, .paper-grain, .topo-contours, .nanda-devi-bg, .parallax-mountains, .river-wave-layer, #ambient-canvas, .scroll-progress-track, .floating-top-btn, .aipan-divider, .no-print, .modal-backdrop, .mobile-menu {
+        display: none !important;
+      }
+      #ats-print-sheet {
+        display: block !important;
+        width: 100%;
+        color: #111111;
+      }
+      #ats-print-sheet h1 {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 20pt;
+        font-weight: 700;
+        color: #111111;
+        margin-bottom: 2px;
+      }
+      #ats-print-sheet .ats-subtitle {
+        font-size: 10.5pt;
+        font-weight: 600;
+        color: #8c1230;
+        margin-bottom: 6px;
+      }
+      #ats-print-sheet .ats-contact {
+        font-size: 8.5pt;
+        color: #333333;
+        padding-bottom: 8px;
+        border-bottom: 1.5px solid #222222;
+        margin-bottom: 10px;
+      }
+      #ats-print-sheet h2 {
+        font-size: 10pt;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: #8c1230;
+        border-bottom: 1px solid #cccccc;
+        padding-bottom: 2px;
+        margin: 11px 0 6px;
+        break-after: avoid;
+      }
+      #ats-print-sheet .ats-entry {
+        margin-bottom: 7px;
         break-inside: avoid;
       }
-      .portrait-mat, .portrait-wrap { border-radius: 6px !important; }
-      .hero-bio::first-letter { font-size: inherit; float: none; padding: 0; color: inherit; }
-      .card-title, .section-title, .hero-title, .stat-val, strong { color: #111111 !important; }
-      .hero-bio, .bullet-list, .card-sub, p { color: #333333 !important; }
-      .card-date, .eyebrow, .section-num, .inline-link, .paper-read-link { color: #8c1230 !important; }
+      #ats-print-sheet .ats-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        font-weight: 600;
+        font-size: 9.5pt;
+        color: #111111;
+      }
+      #ats-print-sheet .ats-org {
+        font-size: 8.8pt;
+        color: #444444;
+        font-style: italic;
+        margin-bottom: 2px;
+      }
+      #ats-print-sheet ul {
+        margin: 2px 0 0 15px;
+        padding: 0;
+      }
+      #ats-print-sheet li {
+        margin-bottom: 2px;
+        color: #222222;
+      }
+      #ats-print-sheet a {
+        color: #111111 !important;
+        text-decoration: none !important;
+      }
     }
   </style>
 </head>
@@ -1405,7 +1477,7 @@
               </div>
             </div>
             <div class="portrait-meta">
-              <span>Pillai College (Autonomous)</span>
+              <span>SIES (Nerul) College</span>
               <span class="tag">2× UGC-NET</span>
             </div>
           </div>
@@ -1465,16 +1537,44 @@
             <div>
               <div class="card-top">
                 <h3 class="card-title">Assistant Professor — Economics and Econometrics</h3>
-                <span class="card-date">Jun 2025 – Present</span>
+                <span class="card-date">Aug 2026 – Present</span>
+              </div>
+              <div class="card-sub">
+                <span>SIES (Nerul) College of Arts, Science and Commerce (Autonomous)</span>
+              </div>
+              <ul class="bullet-list">
+                <li>Teach undergraduate and postgraduate courses across Business Economics, Microeconomics, Macroeconomics, Indian Economy, International Economics, and Econometrics.</li>
+                <li>Integrate empirical R and Python data analytics workflows into core economic theory and quantitative coursework.</li>
+                <li>Supervise student empirical research, survey instrumentation, and applied econometric modelling.</li>
+              </ul>
+              <div class="pill-wrap" style="margin-top:14px;">
+                <span class="skill-pill accent">Business Economics</span>
+                <span class="skill-pill accent">Microeconomics</span>
+                <span class="skill-pill accent">Macroeconomics</span>
+                <span class="skill-pill accent">Indian Economy</span>
+                <span class="skill-pill accent">International Economics</span>
+                <span class="skill-pill accent">Econometrics</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="card">
+            <div>
+              <div class="card-top">
+                <h3 class="card-title">Assistant Professor — Economics and Econometrics</h3>
+                <span class="card-date">Jun 2025 – Jul 2026</span>
               </div>
               <div class="card-sub">
                 <span>Pillai College of Arts, Commerce &amp; Science (Autonomous)</span>
               </div>
               <ul class="bullet-list">
-                <li>Teach courses spanning Microeconomics, Econometrics, and Data Analytics using R and Python.</li>
-                <li>Guide undergraduate students in empirical research, survey design, and applied econometric modelling.</li>
+                <li>Taught courses spanning Microeconomics, Econometrics, and Data Analytics using R and Python.</li>
+                <li>Guided undergraduate students in empirical research, survey design, and applied econometric modelling.</li>
                 <li>Designed structured lesson plans combining theory, case studies, and quantitative practice.</li>
-                <li>Serve on curriculum committees for Applied Econometrics and Research Methodology.</li>
+                <li>Served on curriculum committees for Applied Econometrics and Research Methodology.</li>
               </ul>
             </div>
           </div>
@@ -2067,6 +2167,85 @@
     </div>
   </footer>
 
+  <!-- DEDICATED PRINT-ONLY ATS RESUME SHEET -->
+  <div id="ats-print-sheet" aria-hidden="true">
+    <h1>Himanshu Gaur</h1>
+    <div class="ats-subtitle">Assistant Professor &amp; Economist</div>
+    <div class="ats-contact">
+      cliquehimanshu@gmail.com &nbsp;|&nbsp; +91 7666885207 &nbsp;|&nbsp; Mumbai, MH &amp; Dehradun, UK &nbsp;|&nbsp; linkedin.com/in/thisishimanshu &nbsp;|&nbsp; github.com/oghimanshu &nbsp;|&nbsp; researchgate.net/profile/Himanshu-Gaur-11 &nbsp;|&nbsp; oghimanshu.github.io/resume/
+    </div>
+
+    <h2>Professional Summary</h2>
+    <p>Economist, Researcher, and 2× UGC-NET Qualified Assistant Professor (Dec 2024 &amp; Dec 2025) holding an M.A. in Business Economics (9.71/10 SGPI). Experienced in teaching Business Economics, Microeconomics, Macroeconomics, Indian Economy, International Economics, and Econometrics, blending classical economic theory with empirical R/Python data analytics, behavioural insights, and policy applications.</p>
+
+    <h2>Teaching &amp; Academic Experience</h2>
+    <div class="ats-entry">
+      <div class="ats-row"><span>Assistant Professor — Economics and Econometrics</span><span>Aug 2026 – Present</span></div>
+      <div class="ats-org">SIES (Nerul) College of Arts, Science and Commerce (Autonomous)</div>
+      <ul>
+        <li>Teach undergraduate and postgraduate courses across Business Economics, Microeconomics, Macroeconomics, Indian Economy, International Economics, and Econometrics.</li>
+        <li>Integrate empirical R and Python data analytics workflows into core economic theory and quantitative coursework.</li>
+        <li>Supervise student empirical research, survey instrumentation, and applied econometric modelling.</li>
+      </ul>
+    </div>
+    <div class="ats-entry">
+      <div class="ats-row"><span>Assistant Professor — Economics and Econometrics</span><span>Jun 2025 – Jul 2026</span></div>
+      <div class="ats-org">Pillai College of Arts, Commerce &amp; Science (Autonomous)</div>
+      <ul>
+        <li>Taught Microeconomics, Econometrics, and Data Analytics using R and Python; guided undergraduate empirical research.</li>
+        <li>Designed structured lesson plans combining theory, case studies, and quantitative practice; served on Applied Econometrics and Research Methodology curriculum committees.</li>
+      </ul>
+    </div>
+    <div class="ats-entry">
+      <div class="ats-row"><span>Creator &amp; Instructor — Educational Initiative</span><span>2025 – Present</span></div>
+      <div class="ats-org">Independent Python Data Analysis Learning Platform (oghimanshu.github.io/Data-Analysis-with-Python/)</div>
+      <ul>
+        <li>Developed a free web platform offering Python tutorials tailored for economics learners (Pandas, NumPy, Matplotlib, and data cleaning for economic datasets).</li>
+      </ul>
+    </div>
+    <div class="ats-entry">
+      <div class="ats-row"><span>Finance Content Development Intern</span><span>Jan 2024 – Mar 2024</span></div>
+      <div class="ats-org">LetsTute, Mumbai</div>
+      <ul>
+        <li>Created educational modules on personal finance, financial markets, and economic indicators; analysed investment behaviour for digital learners.</li>
+      </ul>
+    </div>
+
+    <h2>Education</h2>
+    <div class="ats-entry">
+      <div class="ats-row"><span>Master of Arts (M.A.) in Business Economics</span><span>Jul 2023 – May 2025</span></div>
+      <div class="ats-org">SIES College of Arts, Science &amp; Commerce (Autonomous) — Overall SGPI: 9.71/10 (Sem I: 9.64 | Sem II: 10.00 | Sem III: 9.36 | Sem IV: 9.82)</div>
+      <ul><li>Relevant Coursework: Microeconomics, Macroeconomics, Econometrics, Indian Economic Policy, International Economics, Behavioural Economics.</li></ul>
+    </div>
+    <div class="ats-entry">
+      <div class="ats-row"><span>Bachelor of Arts (B.A.) in Economics</span><span>Jul 2019 – Apr 2022</span></div>
+      <div class="ats-org">ICLES' Motilal Jhunjhunwala College, Vashi — Final CGPA: 9.39/10</div>
+    </div>
+
+    <h2>Research &amp; Publications</h2>
+    <ul>
+      <li><strong>Financial Literacy among Gen-Z of India.</strong> <em>International Journal of Arts, Social Sciences and Humanities</em> (2025). DOI: 10.5281/zenodo.19640790</li>
+      <li><strong>Bread and Circus in Modern India: Welfare Schemes and Voting Behaviour in Emerging Democracies.</strong> (2024). DOI: 10.13140/RG.2.2.22068.62082</li>
+      <li><strong>The Subscription Economy: A Comparative Study of Consumer Preferences.</strong> <em>International Journal of Advanced and Innovative Research</em> (Jul 1, 2025). DOI: 10.13140/RG.2.2.33319.41129</li>
+      <li><strong>Space Tourism: An Indian Perspective.</strong> <em>Sheth Publishers</em> (Jan 4, 2024). ISBN: 978-93-5902-875-0.</li>
+      <li><strong>Mental Accounting and Financial Decisions of Women in Navi Mumbai.</strong> ResearchGate Monograph (2024).</li>
+    </ul>
+
+    <h2>Leadership &amp; Community Work</h2>
+    <ul>
+      <li><strong>General Secretary — Commerce &amp; Economics Association (CEA)</strong> (Jul 2024 – Mar 2025): Led financial literacy outreach, workshops, and intercollegiate policy discussions.</li>
+      <li><strong>Peer Guide — Youth for Change Programme, Akshara Centre, Mumbai</strong> (Aug 2019 – Jul 2021): Facilitated workshops on communication, leadership, gender sensitisation, and civic learning.</li>
+      <li><strong>Institutional Roles:</strong> Student Council Member, SIES College (2024–2025); Head of Digital Media, NSS (2020–2021); Volunteer, NSS &amp; ISR (2019–2024).</li>
+    </ul>
+
+    <h2>Skills, Certifications &amp; Languages</h2>
+    <ul>
+      <li><strong>Core Certifications:</strong> UGC-NET Economics Qualified (Dec 2024 &amp; Dec 2025) · Python Data Analysis (freeCodeCamp) · Rural Marketing Diploma (Udemy) · Data Visualisation with R (Udemy) · Statistics for Data Analysis (Udemy) · Digital Marketing (Google).</li>
+      <li><strong>Technical &amp; Teaching Tools:</strong> Excel (Advanced, Macros), R, Python, Regression Analysis, Time-Series, Forecasting, Hypothesis Testing, ggplot2, Matplotlib, Excel Dashboards, GitHub Classroom, Jupyter Notebook, LMS, Google Scholar, LaTeX.</li>
+      <li><strong>Languages:</strong> English (Fluent), Hindi (Fluent), Marathi (Conversational), Garhwali (Native).</li>
+    </ul>
+  </div>
+
   <!-- FLOATING MOBILE 'TOP ↑' PILL -->
   <button id="floating-top-btn" onclick="scrollToTop()" class="floating-top-btn no-print" aria-label="Scroll back to top">
     <span>↑ Top</span>
@@ -2262,6 +2441,7 @@
         });
       }
 
+      let animId = null;
       function draw() {
         ctx.clearRect(0, 0, w, h);
         const isDark = document.body.classList.contains('dark-mode');
@@ -2280,7 +2460,6 @@
             ctx.save();
             ctx.translate(p.x, p.y);
             ctx.rotate(p.rot);
-            // Organic Buransh blossom petal
             ctx.beginPath();
             ctx.moveTo(0, -p.r);
             ctx.bezierCurveTo(p.r * 1.2, -p.r * 0.6, p.r * 1.1, p.r * 0.9, 0, p.r);
@@ -2306,9 +2485,19 @@
             ctx.fill();
           }
         }
-        requestAnimationFrame(draw);
+        animId = requestAnimationFrame(draw);
       }
-      draw();
+      animId = requestAnimationFrame(draw);
+
+      // Anti-Rasterization Print Hooks
+      window.addEventListener('beforeprint', () => {
+        if (animId) { cancelAnimationFrame(animId); animId = null; }
+        if (lenis) lenis.stop();
+      });
+      window.addEventListener('afterprint', () => {
+        if (!animId) animId = requestAnimationFrame(draw);
+        if (lenis) lenis.start();
+      });
     })();
 
     // ==========================================

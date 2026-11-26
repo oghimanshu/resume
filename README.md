@@ -1,6 +1,6 @@
 # Himanshu Gaur — Academic & Quantitative Portfolio
 
-A culturally rooted, self-contained academic portfolio website designed for **Himanshu Gaur** — Assistant Professor of Economics & Econometrics at Pillai College (Autonomous), 2× UGC-NET Qualified Economist, and Researcher.
+A culturally rooted, self-contained academic portfolio website designed for **Himanshu Gaur** — Assistant Professor of Economics & Econometrics at SIES (Nerul) College of Arts, Science and Commerce (Autonomous), 2× UGC-NET Qualified Economist, and Researcher.
 
 ## Live Site
 Hosted on GitHub Pages: [https://oghimanshu.github.io/resume/](https://oghimanshu.github.io/resume/)
