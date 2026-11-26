@@ -14,7 +14,7 @@ Hosted on GitHub Pages: [https://oghimanshu.github.io/resume/](https://oghimansh
 
 ## Repository Structure
 - `index.html` — Self-contained portfolio application (HTML, CSS, inline SVGs, and interactive JS).
-- `profile.jpg` — Portrait image.
+- `profile.png` — Portrait image.
 - `nanda_devi_bg.png` — Nanda Devi peak silhouette backdrop.
 - `.nojekyll` — Ensures GitHub Pages serves static assets directly without Jekyll processing.
 - `README.md` — Project documentation.
