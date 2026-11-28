@@ -172,9 +172,19 @@
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; cursor: pointer; background: none; border: none; color: inherit; }
 
-    a:focus-visible, button:focus-visible, input:focus-visible {
-      outline: 2px solid var(--crimson);
-      outline-offset: 2px;
+    a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-visible {
+      outline: 3px solid var(--crimson);
+      outline-offset: 3px;
+    }
+
+    section[id] {
+      scroll-margin-top: 84px;
+    }
+
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      .card, .stat-box, .contact-box, .chart-card, .portrait-card, .site-header, .river-popover, .floating-top-btn {
+        background: var(--surface-solid) !important;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -339,9 +349,12 @@
       -webkit-backdrop-filter: blur(18px) saturate(150%);
       border: 1px solid var(--glass-border);
       box-shadow: var(--shadow-hover);
-      min-width: 190px;
+      min-width: 185px;
+      max-width: calc(100vw - 24px);
     }
-    .river-audio-wrap:hover .river-popover,
+    @media (hover: hover) {
+      .river-audio-wrap:hover .river-popover { display: flex; }
+    }
     .river-audio-wrap.open .river-popover {
       display: flex;
     }
@@ -470,15 +483,36 @@
     }
 
     @media (min-width: 768px) {
-      .nav-links { display: flex; }
+      .nav-links { display: flex; gap: 15px; }
       .btn-print-nav { display: inline-flex; }
+      .btn-print-nav span { display: none; }
       .menu-toggle { display: none; }
+    }
+    @media (min-width: 960px) {
+      .nav-links { gap: 24px; }
+      .btn-print-nav span { display: inline; }
+    }
+
+    /* Smart TV / 4K / 10-Foot UI & Overscan Safe Scaling */
+    @media (min-width: 1600px) {
+      html { font-size: 18px; }
+      .container, .header-inner { max-width: 1280px; padding: 0 48px; }
+      .portrait-card { max-width: 340px; }
+    }
+    @media (min-width: 2200px) {
+      html { font-size: 21px; }
+      .container, .header-inner { max-width: 1480px; padding: 0 64px; }
+      .portrait-card { max-width: 380px; }
     }
 
     /* Mobile Drawer */
     .mobile-menu {
       position: fixed;
-      inset: 64px 0 0 0;
+      top: 64px;
+      left: 0;
+      right: 0;
+      height: calc(100vh - 64px);
+      height: calc(100dvh - 64px);
       z-index: 200;
       background: var(--bg);
       padding: 28px 24px;
@@ -1322,22 +1356,24 @@
     /* Frosted Glass Toast Notification (z-index: 500) */
     .toast-pill {
       position: fixed;
-      bottom: 26px;
+      bottom: 24px;
       left: 50%;
       transform: translate(-50%, 16px);
       z-index: 500;
-      padding: 9px 18px;
+      max-width: calc(100vw - 32px);
+      padding: 10px 18px;
       border-radius: 999px;
       background: var(--surface-solid);
       border: 1px solid var(--crimson-border);
       box-shadow: 0 12px 32px rgba(23, 26, 36, 0.18);
       font-family: var(--font-mono);
       font-size: 0.75rem;
+      line-height: 1.4;
+      text-align: center;
       color: var(--ink);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.22s ease-out, transform 0.22s ease-out;
-      white-space: nowrap;
     }
     .toast-pill.show {
       opacity: 1;
@@ -1452,7 +1488,8 @@
       border-radius: 16px;
       padding: 24px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
-      max-height: 90vh;
+      max-height: 88vh;
+      max-height: 88dvh;
       overflow-y: auto;
     }
     @media (min-width: 640px) {
@@ -2197,6 +2234,15 @@
             </div>
           </div>
         </article>
+      </div>
+
+      <!-- Empty Research Filter/Search State -->
+      <div id="research-empty" class="card no-print" style="display:none; text-align:center; padding:32px 24px; margin-top:16px;">
+        <p style="font-family:var(--font-serif); font-size:1.1rem; color:var(--ink); margin-bottom:6px;">No matching publications found</p>
+        <p style="font-size:0.86rem; color:var(--ink-muted); margin-bottom:16px;">Try clearing your search query or switching back to all categories.</p>
+        <div>
+          <button onclick="resetResearchFilters()" class="btn-secondary" style="min-height:38px; padding:8px 16px;">Reset Filters</button>
+        </div>
       </div>
     </section>
 
@@ -3172,13 +3218,57 @@
       if (bar && subjectDescriptions[key]) bar.innerHTML = subjectDescriptions[key];
     }
 
+    function safeCopyText(text, successMsg) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(successMsg);
+        }).catch(() => {
+          fallbackCopy(text, successMsg);
+        });
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(successMsg);
+      } catch (e) {
+        showToast('Unable to copy automatically');
+      }
+    }
+
     function applyPaperFilters() {
       const q = (document.getElementById('research-search')?.value || '').toLowerCase().trim();
+      let visible = 0;
       document.querySelectorAll('.paper-item').forEach((item) => {
         const catMatch = activeCategory === 'all' || item.classList.contains(activeCategory);
         const textMatch = !q || item.textContent.toLowerCase().includes(q);
-        item.style.display = (catMatch && textMatch) ? 'flex' : 'none';
+        const show = catMatch && textMatch;
+        item.style.display = show ? 'flex' : 'none';
+        if (show) visible++;
       });
+      const emptyEl = document.getElementById('research-empty');
+      if (emptyEl) emptyEl.style.display = visible === 0 ? 'block' : 'none';
+    }
+
+    function resetResearchFilters() {
+      activeCategory = 'all';
+      const searchEl = document.getElementById('research-search');
+      if (searchEl) searchEl.value = '';
+      document.querySelectorAll('#research-filters .filter-btn').forEach((b, i) => {
+        b.classList.toggle('active', i === 0);
+      });
+      applyPaperFilters();
     }
 
     function filterPapers(category, btn) {
@@ -3195,8 +3285,7 @@
     function quickCiteAPA(idx) {
       const p = papersData[idx];
       if (!p) return;
-      navigator.clipboard.writeText(p.citationAPA);
-      showToast('APA citation copied');
+      safeCopyText(p.citationAPA, 'APA citation copied');
     }
 
     function openPaperModal(idx, triggerEl) {
@@ -3218,12 +3307,17 @@
         methEl.appendChild(span);
       });
 
-      document.getElementById('paper-modal').classList.add('open');
+      const modal = document.getElementById('paper-modal');
+      modal.classList.add('open');
+      const closeBtn = modal.querySelector('button[aria-label="Close modal"]');
+      if (closeBtn) closeBtn.focus();
       if (lenis) lenis.stop();
     }
 
     function closePaperModal() {
-      document.getElementById('paper-modal').classList.remove('open');
+      const modal = document.getElementById('paper-modal');
+      if (!modal.classList.contains('open')) return;
+      modal.classList.remove('open');
       if (lenis) lenis.start();
       if (lastModalTrigger && typeof lastModalTrigger.focus === 'function') {
         lastModalTrigger.focus();
@@ -3236,16 +3330,14 @@
       if (type === 'bibtex') {
         text = `@article{gaur_${p.year},\n  title={${p.title}},\n  author={Gaur, Himanshu},\n  journal={${p.venue}},\n  year={${p.year}}\n}`;
       }
-      navigator.clipboard.writeText(text);
+      safeCopyText(text, type.toUpperCase() + ' citation copied');
       const orig = btn.textContent;
       btn.textContent = 'Copied';
-      showToast(type.toUpperCase() + ' citation copied');
       setTimeout(() => { btn.textContent = orig; }, 1800);
     }
 
     function copyContact(val, msg) {
-      navigator.clipboard.writeText(val);
-      showToast(msg || 'Copied to clipboard');
+      safeCopyText(val, msg || 'Copied to clipboard');
     }
 
     function downloadVCard() {
@@ -3279,7 +3371,17 @@
     }
 
     function toggleMobileMenu() {
-      document.getElementById('mobile-menu').classList.toggle('open');
+      const menu = document.getElementById('mobile-menu');
+      const isOpen = menu.classList.toggle('open');
+      if (lenis) { isOpen ? lenis.stop() : lenis.start(); }
+    }
+
+    function closeMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      if (menu && menu.classList.contains('open')) {
+        menu.classList.remove('open');
+        if (lenis) lenis.start();
+      }
     }
 
     document.getElementById('paper-modal').addEventListener('click', (e) => {
@@ -3287,7 +3389,12 @@
     });
 
     window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closePaperModal();
+      if (e.key === 'Escape') {
+        closePaperModal();
+        closeMobileMenu();
+        const wrap = document.getElementById('river-audio-wrap');
+        if (wrap) wrap.classList.remove('open');
+      }
       const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
       if (tag === 'input' || tag === 'textarea' || e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.key === 't' || e.key === 'T') toggleTheme();
