@@ -17,10 +17,42 @@
 
   <link rel="icon" type="image/png" href="profile.png" />
 
-  <!-- Google Fonts: Playfair Display, Inter, JetBrains Mono -->
+  <!-- Google Fonts: Playfair Display, Inter, JetBrains Mono, Noto Sans Devanagari -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Devanagari:wght@500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+
+  <!-- Structured Academic SEO (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Himanshu Gaur",
+    "jobTitle": "Assistant Professor of Economics and Econometrics",
+    "worksFor": {
+      "@type": "CollegeOrUniversity",
+      "name": "SIES (Nerul) College of Arts, Science and Commerce (Autonomous)"
+    },
+    "alumniOf": [
+      {
+        "@type": "CollegeOrUniversity",
+        "name": "SIES College of Arts, Science & Commerce (Autonomous)"
+      },
+      {
+        "@type": "CollegeOrUniversity",
+        "name": "ICLES' Motilal Jhunjhunwala College, University of Mumbai"
+      }
+    ],
+    "url": "https://oghimanshu.github.io/resume/",
+    "email": "mailto:cliquehimanshu@gmail.com",
+    "sameAs": [
+      "https://www.linkedin.com/in/thisishimanshu",
+      "https://www.researchgate.net/profile/Himanshu-Gaur-11",
+      "https://github.com/oghimanshu"
+    ],
+    "knowsAbout": ["Business Economics", "Microeconomics", "Macroeconomics", "Indian Economy", "International Economics", "Econometrics", "Behavioral Economics", "Python", "R"]
+  }
+  </script>
 
   <!-- Lenis Smooth Scroll -->
   <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js" defer></script>
@@ -37,7 +69,7 @@
       --surface-hover: rgba(255, 254, 251, 0.78);
       --glass-border: rgba(255, 255, 255, 0.55);
       --ink: #171A24;
-      --ink-muted: #505668;
+      --ink-muted: #444A5C;
       --crimson: #B81D42;       /* Buransh Rhododendron */
       --crimson-soft: rgba(184, 29, 66, 0.09);
       --crimson-border: rgba(184, 29, 66, 0.28);
@@ -77,7 +109,7 @@
       --surface-hover: rgba(28, 37, 62, 0.75);
       --glass-border: rgba(255, 255, 255, 0.16);
       --ink: #F4F1EA;
-      --ink-muted: #A4ACBE;
+      --ink-muted: #B6BED0;
       --crimson: #FF4D6D;
       --crimson-soft: rgba(255, 77, 109, 0.14);
       --crimson-border: rgba(255, 77, 109, 0.36);
@@ -139,6 +171,20 @@
 
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; cursor: pointer; background: none; border: none; color: inherit; }
+
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--crimson);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .river-wave-layer, #ambient-canvas { display: none !important; }
+    }
 
     /* ==========================================
        GARHWAL LIVING BACKGROUND LAYERS
@@ -317,6 +363,13 @@
       height: 4px;
     }
 
+    .site-header.scrolled {
+      box-shadow: 0 8px 28px -10px rgba(23, 26, 36, 0.12);
+    }
+    .site-header.scrolled .header-inner {
+      height: 56px;
+    }
+
     .header-inner {
       max-width: 1060px;
       margin: 0 auto;
@@ -326,6 +379,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      transition: height 0.25s ease-out;
     }
     @media (min-width: 640px) {
       .header-inner { padding: 0 28px; }
@@ -364,8 +418,10 @@
       background: var(--crimson);
       transition: width 0.25s ease;
     }
-    .nav-links a:hover { color: var(--ink); }
-    .nav-links a:hover::after { width: 100%; }
+    .nav-links a:hover,
+    .nav-links a.active-nav { color: var(--crimson); font-weight: 500; }
+    .nav-links a:hover::after,
+    .nav-links a.active-nav::after { width: 100%; }
 
     .header-actions {
       display: flex;
@@ -1225,25 +1281,24 @@
       .footer-inner { flex-direction: row; }
     }
 
-    /* Floating Mobile 'Top ↑' Pill on Scroll */
+    /* Floating Mobile Progress Ring Button */
     .floating-top-btn {
       position: fixed;
       bottom: 20px;
       right: 20px;
-      z-index: 38;
+      z-index: 200;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      min-height: 42px;
-      padding: 8px 15px;
-      border-radius: 999px;
-      background: var(--surface-solid);
-      border: 1px solid var(--crimson-border);
+      justify-content: center;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
       color: var(--crimson);
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 500;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
       opacity: 0;
       pointer-events: none;
       transform: translateY(10px);
@@ -1254,23 +1309,141 @@
       pointer-events: auto;
       transform: translateY(0);
     }
+    .floating-ring-svg {
+      position: absolute;
+      inset: 0;
+      transform: rotate(-90deg);
+      pointer-events: none;
+    }
     @media (min-width: 768px) {
       .floating-top-btn { display: none; }
     }
 
-    /* Modal */
+    /* Frosted Glass Toast Notification (z-index: 500) */
+    .toast-pill {
+      position: fixed;
+      bottom: 26px;
+      left: 50%;
+      transform: translate(-50%, 16px);
+      z-index: 500;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: var(--surface-solid);
+      border: 1px solid var(--crimson-border);
+      box-shadow: 0 12px 32px rgba(23, 26, 36, 0.18);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease-out, transform 0.22s ease-out;
+      white-space: nowrap;
+    }
+    .toast-pill.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* Garhwali Pull-Quote Band */
+    .garhwali-quote-band {
+      padding: 44px 24px;
+      text-align: center;
+      max-width: 740px;
+      margin: 0 auto;
+    }
+    .garhwali-devanagari {
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      font-size: clamp(1.3rem, 2.8vw, 1.75rem);
+      font-weight: 600;
+      line-height: 1.55;
+      color: var(--crimson);
+      margin-bottom: 10px;
+    }
+    .garhwali-translation {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(0.98rem, 1.8vw, 1.12rem);
+      color: var(--ink-muted);
+      line-height: 1.65;
+    }
+
+    /* Subject Interactive Pill & Focus Readout */
+    .subject-btn {
+      cursor: pointer;
+      transition: all 0.2s ease-out;
+    }
+    .subject-btn:hover, .subject-btn.active {
+      background: var(--crimson);
+      color: #ffffff;
+      border-color: var(--crimson);
+    }
+    .subject-focus-bar {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 0.5rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    /* Research Search Bar */
+    .research-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    @media (min-width: 768px) {
+      .research-controls {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+    .research-search {
+      width: 100%;
+      max-width: 280px;
+      min-height: 38px;
+      padding: 6px 14px;
+      border-radius: 0.5rem;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink);
+    }
+    .research-search::placeholder { color: var(--ink-muted); }
+
+    /* Modal Smooth 200ms Scale-Fade */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 300;
       background: rgba(23, 26, 36, 0.55);
       backdrop-filter: blur(8px);
-      display: none;
+      display: flex;
       align-items: center;
       justify-content: center;
       padding: 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease-out;
     }
-    .modal-backdrop.open { display: flex; }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-backdrop .modal-panel {
+      transform: scale(0.96);
+      transition: transform 0.2s ease-out;
+    }
+    .modal-backdrop.open .modal-panel {
+      transform: scale(1);
+    }
     .modal-panel {
       width: 100%;
       max-width: 640px;
@@ -1469,7 +1642,7 @@
         </button>
 
         <!-- Print CV -->
-        <button onclick="window.print()" class="icon-pill btn-print-nav">
+        <button onclick="triggerPrint()" class="icon-pill btn-print-nav">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
           <span>Print CV</span>
         </button>
@@ -1489,7 +1662,7 @@
     <a href="#research" onclick="toggleMobileMenu()" class="lenis-link"><span>03 — Research &amp; Publications</span><span>→</span></a>
     <a href="#credentials" onclick="toggleMobileMenu()" class="lenis-link"><span>04 — Credentials &amp; Skills</span><span>→</span></a>
     <a href="#contact" onclick="toggleMobileMenu()" class="lenis-link"><span>05 — Contact</span><span>→</span></a>
-    <button onclick="toggleMobileMenu(); window.print()" class="btn-primary" style="margin-top:16px;">Print / Save CV as PDF</button>
+    <button onclick="toggleMobileMenu(); triggerPrint()" class="btn-primary" style="margin-top:16px;">Print / Save CV as PDF</button>
   </div>
 
   <!-- MAIN CONTAINER -->
@@ -1517,7 +1690,7 @@
               <span>Explore Research</span>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
             </a>
-            <button onclick="window.print()" class="btn-secondary">
+            <button onclick="triggerPrint()" class="btn-secondary">
               <span>Print / Save CV</span>
             </button>
           </div>
@@ -1610,12 +1783,15 @@
                 <li>Supervise student empirical research, survey instrumentation, and applied econometric modelling.</li>
               </ul>
               <div class="pill-wrap" style="margin-top:14px;">
-                <span class="skill-pill accent">Business Economics</span>
-                <span class="skill-pill accent">Microeconomics</span>
-                <span class="skill-pill accent">Macroeconomics</span>
-                <span class="skill-pill accent">Indian Economy</span>
-                <span class="skill-pill accent">International Economics</span>
-                <span class="skill-pill accent">Econometrics</span>
+                <button type="button" onclick="selectSubject('business', this)" class="skill-pill accent subject-btn active">Business Economics</button>
+                <button type="button" onclick="selectSubject('micro', this)" class="skill-pill accent subject-btn">Microeconomics</button>
+                <button type="button" onclick="selectSubject('macro', this)" class="skill-pill accent subject-btn">Macroeconomics</button>
+                <button type="button" onclick="selectSubject('indian', this)" class="skill-pill accent subject-btn">Indian Economy</button>
+                <button type="button" onclick="selectSubject('intl', this)" class="skill-pill accent subject-btn">International Economics</button>
+                <button type="button" onclick="selectSubject('metrics', this)" class="skill-pill accent subject-btn">Econometrics</button>
+              </div>
+              <div id="subject-focus-bar" class="subject-focus-bar no-print">
+                <strong style="color:var(--crimson);">Business Economics:</strong> Applied demand forecasting, market structures, pricing strategy, and managerial decision frameworks.
               </div>
             </div>
           </div>
@@ -1729,6 +1905,12 @@
         </div>
       </div>
     </section>
+
+    <!-- GARHWALI DEVANAGARI PULL-QUOTE BAND -->
+    <div class="garhwali-quote-band no-print" aria-label="Garhwali cultural proverb">
+      <p class="garhwali-devanagari">“पहाड़ मा बगैर पसीना क मडुवा भी नी पकद, अर पसीना से पाथर मा भी सोना उगद।”</p>
+      <p class="garhwali-translation">“In the hills, not even millet ripens without sweat — and with sweat, even stone yields gold.”</p>
+    </div>
 
     <!-- AIPAN DIVIDER -->
     <div class="aipan-divider" aria-hidden="true">
@@ -1889,12 +2071,15 @@
         </p>
       </div>
 
-      <div class="filter-row no-print" id="research-filters">
-        <button onclick="filterPapers('all', this)" class="filter-btn active">All (5)</button>
-        <button onclick="filterPapers('behavioral', this)" class="filter-btn">Behavioral Economics</button>
-        <button onclick="filterPapers('policy', this)" class="filter-btn">Public Policy</button>
-        <button onclick="filterPapers('micro', this)" class="filter-btn">Microeconomics</button>
-        <button onclick="filterPapers('frontier', this)" class="filter-btn">Frontier</button>
+      <div class="research-controls no-print">
+        <div class="filter-row" id="research-filters" style="margin-bottom:0;">
+          <button onclick="filterPapers('all', this)" class="filter-btn active">All (5)</button>
+          <button onclick="filterPapers('behavioral', this)" class="filter-btn">Behavioral Economics</button>
+          <button onclick="filterPapers('policy', this)" class="filter-btn">Public Policy</button>
+          <button onclick="filterPapers('micro', this)" class="filter-btn">Microeconomics</button>
+          <button onclick="filterPapers('frontier', this)" class="filter-btn">Frontier</button>
+        </div>
+        <input id="research-search" type="search" oninput="searchPapers(this.value)" placeholder="Search title, DOI, or topic..." class="research-search" aria-label="Search research publications" />
       </div>
 
       <div class="grid-2">
@@ -1914,7 +2099,10 @@
             <a href="https://doi.org/10.5281/zenodo.19640790" target="_blank" rel="noopener noreferrer" class="paper-read-link">
               Read Paper ↗
             </a>
-            <button onclick="openPaperModal(0)" class="paper-abstract-btn no-print">Abstract &amp; Cite</button>
+            <div style="display:flex; gap:6px;">
+              <button onclick="quickCiteAPA(0)" class="paper-abstract-btn no-print" title="Copy APA Citation">Cite</button>
+              <button onclick="openPaperModal(0, this)" class="paper-abstract-btn no-print">Abstract</button>
+            </div>
           </div>
         </article>
 
@@ -1934,7 +2122,10 @@
             <a href="https://doi.org/10.13140/RG.2.2.22068.62082" target="_blank" rel="noopener noreferrer" class="paper-read-link">
               View Document ↗
             </a>
-            <button onclick="openPaperModal(1)" class="paper-abstract-btn no-print">Abstract &amp; Cite</button>
+            <div style="display:flex; gap:6px;">
+              <button onclick="quickCiteAPA(1)" class="paper-abstract-btn no-print" title="Copy APA Citation">Cite</button>
+              <button onclick="openPaperModal(1, this)" class="paper-abstract-btn no-print">Abstract</button>
+            </div>
           </div>
         </article>
 
@@ -1954,7 +2145,10 @@
             <a href="https://doi.org/10.13140/RG.2.2.33319.41129" target="_blank" rel="noopener noreferrer" class="paper-read-link">
               Read Paper ↗
             </a>
-            <button onclick="openPaperModal(2)" class="paper-abstract-btn no-print">Abstract &amp; Cite</button>
+            <div style="display:flex; gap:6px;">
+              <button onclick="quickCiteAPA(2)" class="paper-abstract-btn no-print" title="Copy APA Citation">Cite</button>
+              <button onclick="openPaperModal(2, this)" class="paper-abstract-btn no-print">Abstract</button>
+            </div>
           </div>
         </article>
 
@@ -1974,7 +2168,10 @@
             <a href="https://www.researchgate.net/publication/396561507_Space_Tourism_An_Indian_Perspective" target="_blank" rel="noopener noreferrer" class="paper-read-link">
               View on ResearchGate ↗
             </a>
-            <button onclick="openPaperModal(3)" class="paper-abstract-btn no-print">Abstract &amp; Cite</button>
+            <div style="display:flex; gap:6px;">
+              <button onclick="quickCiteAPA(3)" class="paper-abstract-btn no-print" title="Copy APA Citation">Cite</button>
+              <button onclick="openPaperModal(3, this)" class="paper-abstract-btn no-print">Abstract</button>
+            </div>
           </div>
         </article>
 
@@ -1994,7 +2191,10 @@
             <a href="https://www.researchgate.net/publication/401584967_Mental_Accounting_and_Financial_Decisions_of_Women_in_Navi_Mumbai" target="_blank" rel="noopener noreferrer" class="paper-read-link">
               View on ResearchGate ↗
             </a>
-            <button onclick="openPaperModal(4)" class="paper-abstract-btn no-print">Abstract &amp; Cite</button>
+            <div style="display:flex; gap:6px;">
+              <button onclick="quickCiteAPA(4)" class="paper-abstract-btn no-print" title="Copy APA Citation">Cite</button>
+              <button onclick="openPaperModal(4, this)" class="paper-abstract-btn no-print">Abstract</button>
+            </div>
           </div>
         </article>
       </div>
@@ -2171,35 +2371,61 @@
 
       <div class="contact-box">
         <div>
+          <div style="margin-bottom:16px;">
+            <span class="badge-tag badge-deodar">Open for Academic Collaborations</span>
+          </div>
           <p style="font-size:0.95rem; color:var(--ink-muted); margin-bottom:20px; max-width:48ch;">
             Reach out directly via email or phone for research co-authorship, university lectures, or econometric curriculum consulting.
           </p>
           <div class="contact-row">
             <a href="mailto:cliquehimanshu@gmail.com" style="color:var(--ink); font-weight:600;">cliquehimanshu@gmail.com</a>
-            <button onclick="copyEmail(this)" class="copy-btn no-print">Copy</button>
+            <button onclick="copyContact('cliquehimanshu@gmail.com', 'Email copied')" class="copy-btn no-print">Copy</button>
           </div>
           <div class="contact-row">
             <a href="tel:+917666885207" style="color:var(--ink-muted);">+91 7666885207</a>
+            <button onclick="copyContact('+91 7666885207', 'Phone copied')" class="copy-btn no-print">Copy</button>
           </div>
-          <p style="font-family:var(--font-mono); font-size:0.75rem; color:var(--ink-muted); margin-top:12px;">
-            Mumbai, Maharashtra &amp; Dehradun, Uttarakhand (IST / UTC+5:30)
+          <p style="font-family:var(--font-mono); font-size:0.74rem; color:var(--ink-muted); margin-top:12px;">
+            Mumbai &amp; Dehradun · <span id="ist-clock" style="color:var(--crimson); font-weight:500;">IST (UTC+5:30)</span>
           </p>
+          <div style="margin-top:16px;" class="no-print">
+            <button onclick="downloadVCard()" class="btn-secondary" style="min-height:38px; padding:8px 14px; font-size:0.74rem;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+              <span>Save Contact (.vcf)</span>
+            </button>
+          </div>
         </div>
 
         <div class="social-stack no-print">
           <a href="https://www.linkedin.com/in/thisishimanshu" target="_blank" rel="noopener noreferrer" class="social-item">
-            <span>LinkedIn</span><span>↗</span>
+            <span style="display:inline-flex; align-items:center; gap:9px;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+              <span>LinkedIn</span>
+            </span>
+            <span>↗</span>
           </a>
           <a href="https://www.researchgate.net/profile/Himanshu-Gaur-11" target="_blank" rel="noopener noreferrer" class="social-item">
-            <span>ResearchGate</span><span>↗</span>
+            <span style="display:inline-flex; align-items:center; gap:9px;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              <span>ResearchGate</span>
+            </span>
+            <span>↗</span>
           </a>
           <a href="https://github.com/oghimanshu" target="_blank" rel="noopener noreferrer" class="social-item">
-            <span>GitHub</span><span>↗</span>
+            <span style="display:inline-flex; align-items:center; gap:9px;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              <span>GitHub</span>
+            </span>
+            <span>↗</span>
           </a>
           <a href="https://oghimanshu.github.io/Data-Analysis-with-Python/" target="_blank" rel="noopener noreferrer" class="social-item">
-            <span>Python Learning Platform</span><span>↗</span>
+            <span style="display:inline-flex; align-items:center; gap:9px;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Python Learning Platform</span>
+            </span>
+            <span>↗</span>
           </a>
-          <button onclick="window.print()" class="social-item" style="border-color:var(--crimson-border); color:var(--crimson); font-weight:500;">
+          <button onclick="triggerPrint()" class="social-item" style="border-color:var(--crimson-border); color:var(--crimson); font-weight:500;">
             <span>Print / Save ATS PDF</span>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
           </button>
@@ -2309,10 +2535,17 @@
     </ul>
   </div>
 
-  <!-- FLOATING MOBILE 'TOP ↑' PILL -->
+  <!-- FLOATING MOBILE PROGRESS RING BUTTON -->
   <button id="floating-top-btn" onclick="scrollToTop()" class="floating-top-btn no-print" aria-label="Scroll back to top">
-    <span>↑ Top</span>
+    <svg class="floating-ring-svg" width="46" height="46" viewBox="0 0 46 46">
+      <circle cx="23" cy="23" r="20" fill="none" stroke="var(--border)" stroke-width="2" />
+      <circle id="floating-ring-circle" cx="23" cy="23" r="20" fill="none" stroke="var(--crimson)" stroke-width="2" stroke-dasharray="125.66" stroke-dashoffset="125.66" stroke-linecap="round" />
+    </svg>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
   </button>
+
+  <!-- FROSTED GLASS TOAST NOTIFICATION -->
+  <div id="toast-pill" class="toast-pill no-print" role="status" aria-live="polite"></div>
 
   <!-- PUBLICATION ABSTRACT MODAL -->
   <div id="paper-modal" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="modal-title">
@@ -2354,21 +2587,55 @@
     const topo = document.getElementById('topo-contours');
     const progressFill = document.getElementById('scroll-progress-fill');
     const floatingTopBtn = document.getElementById('floating-top-btn');
+    const floatingRing = document.getElementById('floating-ring-circle');
+    const siteHeader = document.querySelector('.site-header');
+    const navAnchors = document.querySelectorAll('.nav-links a');
+    const scrollSections = ['experience', 'education', 'research', 'credentials', 'contact'];
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast-pill');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
 
     function onScrollUpdate(scrollY) {
       if (mBack) mBack.style.transform = `translate3d(0, ${Math.min(scrollY * 0.08, 60)}px, 0)`;
       if (mFront) mFront.style.transform = `translate3d(0, ${Math.min(scrollY * 0.04, 30)}px, 0)`;
       if (topo) topo.style.transform = `translate3d(0, ${-Math.min(scrollY * 0.03, 45)}px, 0)`;
 
+      if (siteHeader) {
+        if (scrollY > 60) siteHeader.classList.add('scrolled');
+        else siteHeader.classList.remove('scrolled');
+      }
+
       const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      if (progressFill && maxScroll > 0) {
-        const pct = Math.min(100, Math.max(0, (scrollY / maxScroll) * 100));
-        progressFill.style.width = pct + '%';
+      if (maxScroll > 0) {
+        const ratio = Math.min(1, Math.max(0, scrollY / maxScroll));
+        if (progressFill) progressFill.style.width = (ratio * 100) + '%';
+        if (floatingRing) floatingRing.style.strokeDashoffset = (125.66 * (1 - ratio)).toFixed(2);
       }
       if (floatingTopBtn) {
         if (scrollY > 420) floatingTopBtn.classList.add('visible');
         else floatingTopBtn.classList.remove('visible');
       }
+
+      // Scrollspy active nav link
+      let currentId = '';
+      for (let i = 0; i < scrollSections.length; i++) {
+        const sec = document.getElementById(scrollSections[i]);
+        if (sec && sec.getBoundingClientRect().top <= 160) {
+          currentId = scrollSections[i];
+        }
+      }
+      navAnchors.forEach((a) => {
+        const href = a.getAttribute('href');
+        if (href === '#' + currentId) a.classList.add('active-nav');
+        else a.classList.remove('active-nav');
+      });
     }
 
     window.addEventListener('DOMContentLoaded', () => {
@@ -2581,13 +2848,64 @@
     })();
 
     // ==========================================
-    // 4. KEDARNATH STARRY NIGHT TOGGLE
+    // 4. KEDARNATH STARRY NIGHT TOGGLE + PERSISTENCE
     // ==========================================
-    function toggleTheme() {
+    function toggleTheme(silent = false) {
       const isDark = document.body.classList.toggle('dark-mode');
       document.getElementById('theme-icon-moon').style.display = isDark ? 'none' : 'inline';
       document.getElementById('theme-icon-sun').style.display = isDark ? 'inline' : 'none';
+      try { localStorage.setItem('hg_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      if (!silent) showToast(isDark ? 'Kedarnath Starry Night enabled' : 'Warm Himalayan Morning enabled');
     }
+
+    // Restore saved preferences + Live IST Clock + Specular Card Sheen
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        if (localStorage.getItem('hg_theme') === 'dark' && !document.body.classList.contains('dark-mode')) {
+          toggleTheme(true);
+        }
+        const savedVol = localStorage.getItem('hg_river_vol');
+        if (savedVol !== null) {
+          const pct = Math.max(0, Math.min(100, parseInt(savedVol, 10) || 15));
+          riverVolume = pct / 100;
+          const slider = document.getElementById('river-slider');
+          const pctEl = document.getElementById('river-vol-pct');
+          if (slider) slider.value = pct;
+          if (pctEl) pctEl.textContent = pct + '%';
+        }
+        if (localStorage.getItem('hg_river_muted') === '1') {
+          userMuted = true;
+          updateRiverUI();
+        }
+      } catch (e) {}
+
+      // Live IST Clock
+      function updateISTClock() {
+        const el = document.getElementById('ist-clock');
+        if (!el) return;
+        try {
+          const now = new Date().toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: true });
+          el.textContent = now + ' IST (UTC+5:30)';
+        } catch (e) {}
+      }
+      updateISTClock();
+      setInterval(updateISTClock, 30000);
+
+      // Cursor-follow specular sheen on desktop cards
+      if (window.matchMedia('(hover: hover)').matches) {
+        document.querySelectorAll('.card').forEach((card) => {
+          card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            card.style.backgroundImage = `radial-gradient(280px circle at ${x}px ${y}px, rgba(255, 255, 255, 0.22), transparent 70%)`;
+          });
+          card.addEventListener('mouseleave', () => {
+            card.style.backgroundImage = '';
+          });
+        });
+      }
+    });
 
     // ==========================================
     // 5. CALM HIMALAYAN RIVER SOUNDSCAPE (15% DEFAULT + SLIDER)
@@ -2709,13 +3027,16 @@
       riverVolume = pct / 100;
       const pctEl = document.getElementById('river-vol-pct');
       if (pctEl) pctEl.textContent = pct + '%';
+      try { localStorage.setItem('hg_river_vol', String(pct)); } catch (e) {}
 
       if (pct === 0) {
         userMuted = true;
+        try { localStorage.setItem('hg_river_muted', '1'); } catch (e) {}
         stopRiverAudio();
         return;
       }
       userMuted = false;
+      try { localStorage.setItem('hg_river_muted', '0'); } catch (e) {}
       if (!riverPlaying) {
         startRiverAudio();
       } else if (riverCtx && riverMasterGain) {
@@ -2738,8 +3059,17 @@
     function toggleRiverAudio() {
       const wrap = document.getElementById('river-audio-wrap');
       if (wrap) wrap.classList.add('open');
-      if (riverPlaying) { userMuted = true; stopRiverAudio(); }
-      else { userMuted = false; startRiverAudio(); }
+      if (riverPlaying) {
+        userMuted = true;
+        try { localStorage.setItem('hg_river_muted', '1'); } catch (e) {}
+        stopRiverAudio();
+        showToast('River audio muted');
+      } else {
+        userMuted = false;
+        try { localStorage.setItem('hg_river_muted', '0'); } catch (e) {}
+        startRiverAudio();
+        showToast('River audio on (' + Math.round(riverVolume * 100) + '%)');
+      }
     }
 
     document.addEventListener('pointerdown', (e) => {
@@ -2823,17 +3153,55 @@
     ];
 
     let activePaperIdx = 0;
+    let activeCategory = 'all';
+    let lastModalTrigger = null;
 
-    function filterPapers(category, btn) {
-      document.querySelectorAll('#research-filters .filter-btn').forEach((b) => b.classList.remove('active'));
+    const subjectDescriptions = {
+      business: '<strong>Business Economics:</strong> Applied demand forecasting, market structures, pricing strategy, and managerial decision frameworks.',
+      micro: '<strong>Microeconomics:</strong> Consumer utility theory, production optimization, general equilibrium, and strategic game theory.',
+      macro: '<strong>Macroeconomics:</strong> National income accounting, IS-LM frameworks, inflation dynamics, and monetary/fiscal transmission.',
+      indian: '<strong>Indian Economy:</strong> Structural transformation, fiscal federalism, welfare policy, financial inclusion, and sectoral reforms.',
+      intl: '<strong>International Economics:</strong> Comparative advantage, trade policy, balance of payments, and exchange rate regimes.',
+      metrics: '<strong>Econometrics:</strong> Classical linear regression (OLS), hypothesis testing, time-series modelling, and R/Python lab pipelines.'
+    };
+
+    function selectSubject(key, btn) {
+      document.querySelectorAll('.subject-btn').forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
+      const bar = document.getElementById('subject-focus-bar');
+      if (bar && subjectDescriptions[key]) bar.innerHTML = subjectDescriptions[key];
+    }
+
+    function applyPaperFilters() {
+      const q = (document.getElementById('research-search')?.value || '').toLowerCase().trim();
       document.querySelectorAll('.paper-item').forEach((item) => {
-        item.style.display = (category === 'all' || item.classList.contains(category)) ? 'flex' : 'none';
+        const catMatch = activeCategory === 'all' || item.classList.contains(activeCategory);
+        const textMatch = !q || item.textContent.toLowerCase().includes(q);
+        item.style.display = (catMatch && textMatch) ? 'flex' : 'none';
       });
     }
 
-    function openPaperModal(idx) {
+    function filterPapers(category, btn) {
+      activeCategory = category;
+      document.querySelectorAll('#research-filters .filter-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      applyPaperFilters();
+    }
+
+    function searchPapers() {
+      applyPaperFilters();
+    }
+
+    function quickCiteAPA(idx) {
+      const p = papersData[idx];
+      if (!p) return;
+      navigator.clipboard.writeText(p.citationAPA);
+      showToast('APA citation copied');
+    }
+
+    function openPaperModal(idx, triggerEl) {
       activePaperIdx = idx;
+      lastModalTrigger = triggerEl || document.activeElement;
       const p = papersData[idx];
       document.getElementById('modal-category').textContent = p.category;
       document.getElementById('modal-title').textContent = p.title;
@@ -2857,6 +3225,9 @@
     function closePaperModal() {
       document.getElementById('paper-modal').classList.remove('open');
       if (lenis) lenis.start();
+      if (lastModalTrigger && typeof lastModalTrigger.focus === 'function') {
+        lastModalTrigger.focus();
+      }
     }
 
     function copyCitation(type, btn) {
@@ -2868,13 +3239,43 @@
       navigator.clipboard.writeText(text);
       const orig = btn.textContent;
       btn.textContent = 'Copied';
+      showToast(type.toUpperCase() + ' citation copied');
       setTimeout(() => { btn.textContent = orig; }, 1800);
     }
 
-    function copyEmail(btn) {
-      navigator.clipboard.writeText('cliquehimanshu@gmail.com');
-      btn.textContent = 'Copied';
-      setTimeout(() => { btn.textContent = 'Copy'; }, 1800);
+    function copyContact(val, msg) {
+      navigator.clipboard.writeText(val);
+      showToast(msg || 'Copied to clipboard');
+    }
+
+    function downloadVCard() {
+      const vcard = [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        'N:Gaur;Himanshu;;;',
+        'FN:Himanshu Gaur',
+        'ORG:SIES (Nerul) College of Arts, Science and Commerce (Autonomous)',
+        'TITLE:Assistant Professor & Economist',
+        'TEL;TYPE=WORK,VOICE:+917666885207',
+        'EMAIL;TYPE=PREF,INTERNET:cliquehimanshu@gmail.com',
+        'URL:https://oghimanshu.github.io/resume/',
+        'END:VCARD'
+      ].join('\n');
+      const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Himanshu_Gaur.vcf';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Contact card (.vcf) downloaded');
+    }
+
+    function triggerPrint() {
+      showToast('Opening ATS Print Sheet — tip: disable browser headers for clean PDF');
+      setTimeout(() => window.print(), 260);
     }
 
     function toggleMobileMenu() {
@@ -2887,6 +3288,10 @@
 
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closePaperModal();
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+      if (tag === 'input' || tag === 'textarea' || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === 't' || e.key === 'T') toggleTheme();
+      if (e.key === 'm' || e.key === 'M') toggleRiverAudio();
     });
   </script>
 </body>
