@@ -1615,6 +1615,256 @@
         text-decoration: none !important;
       }
     }
+
+    /* ==========================================
+       AI RESUME & JD MATCH ASSISTANT
+       ========================================== */
+    .ai-fab {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 250;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 16px;
+      border-radius: 999px;
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .ai-fab:hover {
+      transform: translateY(-2px);
+      border-color: var(--crimson);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.14);
+    }
+    .ai-fab-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--crimson);
+      box-shadow: 0 0 0 3px rgba(166, 44, 43, 0.18);
+      flex-shrink: 0;
+    }
+    .ai-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 320;
+      background: rgba(23, 26, 36, 0.42);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+      padding: 12px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
+    }
+    .ai-drawer-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    .ai-drawer {
+      width: 100%;
+      max-width: 440px;
+      max-height: min(84dvh, 660px);
+      display: flex;
+      flex-direction: column;
+      background: var(--surface-solid);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.24);
+      overflow: hidden;
+      transform: translateY(18px) scale(0.98);
+      transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .ai-drawer-backdrop.open .ai-drawer {
+      transform: translateY(0) scale(1);
+    }
+    @media (min-width: 640px) {
+      .ai-drawer-backdrop { padding: 20px; }
+    }
+    .ai-drawer-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .ai-drawer-title {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ai-engine-badge {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(166, 44, 43, 0.1);
+      color: var(--crimson);
+      border: 1px solid rgba(166, 44, 43, 0.2);
+    }
+    .ai-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 10px 14px 0;
+    }
+    .ai-tab-btn {
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .ai-tab-btn.active {
+      background: var(--crimson);
+      color: #FFFFFF;
+      border-color: var(--crimson);
+    }
+    .ai-panel {
+      display: none;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+      padding: 12px 14px 14px;
+      gap: 10px;
+    }
+    .ai-panel.active { display: flex; }
+    .ai-messages {
+      flex: 1;
+      min-height: 190px;
+      max-height: 330px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-right: 4px;
+    }
+    .ai-msg {
+      padding: 10px 13px;
+      border-radius: 14px;
+      font-size: 0.85rem;
+      line-height: 1.55;
+      max-width: 92%;
+      word-break: break-word;
+    }
+    .ai-msg.bot {
+      align-self: flex-start;
+      background: rgba(194, 125, 44, 0.08);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+    .ai-msg.user {
+      align-self: flex-end;
+      background: var(--crimson);
+      color: #FFFFFF;
+    }
+    .ai-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .ai-chip {
+      font-size: 0.74rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: left;
+    }
+    .ai-chip:hover {
+      border-color: var(--crimson);
+      color: var(--crimson);
+      background: rgba(166, 44, 43, 0.06);
+    }
+    .ai-input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      padding-top: 4px;
+      border-top: 1px solid var(--border);
+    }
+    .ai-input {
+      flex: 1;
+      min-width: 0;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+    }
+    .ai-textarea {
+      width: 100%;
+      min-height: 120px;
+      max-height: 190px;
+      resize: vertical;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      line-height: 1.5;
+    }
+    .ai-jd-result {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(194, 125, 44, 0.06);
+      font-size: 0.84rem;
+      line-height: 1.55;
+      color: var(--ink);
+      display: none;
+    }
+    .ai-jd-result.show { display: block; }
+    .ai-score-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .ai-score-pill {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--crimson);
+      color: #FFFFFF;
+    }
   </style>
 </head>
 <body>
@@ -1752,6 +2002,9 @@
             </a>
             <button onclick="triggerPrint()" class="btn-secondary">
               <span>Print / Save CV</span>
+            </button>
+            <button onclick="openAiDrawer('jd')" class="btn-secondary" title="Ask AI about Himanshu or paste a Job Description to check fit">
+              <span>Ask AI / JD Fit</span>
             </button>
           </div>
 
@@ -2716,6 +2969,59 @@
     </div>
   </div>
 
+  <!-- FLOATING AI RESUME & JD MATCH LAUNCHER -->
+  <button id="ai-fab" onclick="openAiDrawer('ask')" class="ai-fab no-print" aria-label="Ask AI about Himanshu or check Job Description fit">
+    <span class="ai-fab-dot" aria-hidden="true"></span>
+    <span>Ask AI · JD Fit</span>
+  </button>
+
+  <!-- AI RESUME & JD MATCH DRAWER -->
+  <div id="ai-drawer-backdrop" class="ai-drawer-backdrop no-print" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="ai-drawer-title">
+    <div class="ai-drawer">
+      <div class="ai-drawer-head">
+        <div id="ai-drawer-title" class="ai-drawer-title">
+          <span>Himanshu AI Brief</span>
+          <span id="ai-engine-badge" class="ai-engine-badge">Hybrid AI</span>
+        </div>
+        <button onclick="closeAiDrawer()" class="copy-btn" aria-label="Close AI Assistant">✕</button>
+      </div>
+
+      <div class="ai-tabs" role="tablist">
+        <button id="ai-tab-ask" onclick="switchAiTab('ask')" class="ai-tab-btn active" role="tab" aria-selected="true">Ask AI</button>
+        <button id="ai-tab-jd" onclick="switchAiTab('jd')" class="ai-tab-btn" role="tab" aria-selected="false">Check JD Match</button>
+      </div>
+
+      <!-- TAB 1: ASK AI -->
+      <div id="ai-panel-ask" class="ai-panel active">
+        <div id="ai-messages" class="ai-messages">
+          <div class="ai-msg bot">
+            Hi! Ask anything about <strong>Himanshu Gaur</strong> — his teaching at SIES (Nerul) &amp; Pillai College, 2× UGC-NET, 8 publications, econometrics/Python/R skills, or which roles he fits best.
+          </div>
+        </div>
+        <div class="ai-chips">
+          <button onclick="askStarter('What roles is Himanshu best suited for?')" class="ai-chip">Best-fit roles?</button>
+          <button onclick="askStarter('Summarize his teaching experience & subjects taught')" class="ai-chip">Teaching &amp; subjects</button>
+          <button onclick="askStarter('What econometrics & data tools does he know?')" class="ai-chip">Tools &amp; econometrics</button>
+          <button onclick="askStarter('Summarize his 8 research publications')" class="ai-chip">8 publications</button>
+        </div>
+        <form onsubmit="submitAiQuestion(event)" class="ai-input-row">
+          <input id="ai-question-input" type="text" class="ai-input" placeholder="Ask about experience, roles, research..." aria-label="Ask a question about Himanshu Gaur" />
+          <button id="ai-send-btn" type="submit" class="btn-primary" style="padding:9px 14px; font-size:0.82rem;">Ask</button>
+        </form>
+      </div>
+
+      <!-- TAB 2: JD MATCHER -->
+      <div id="ai-panel-jd" class="ai-panel">
+        <textarea id="ai-jd-input" class="ai-textarea" placeholder="Paste any Job Description (e.g., Assistant Professor, Economic Analyst, Policy Researcher, Financial/Data Analyst) to evaluate Himanshu's fit..."></textarea>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button id="ai-jd-btn" onclick="analyzeJobDescription()" class="btn-primary" style="flex:1; justify-content:center; padding:9px 14px; font-size:0.84rem;">Analyze Role Fit</button>
+          <button onclick="fillSampleJd()" class="btn-secondary" style="padding:9px 12px; font-size:0.8rem;">Sample JD</button>
+        </div>
+        <div id="ai-jd-result" class="ai-jd-result"></div>
+      </div>
+    </div>
+  </div>
+
   <script>
     // ==========================================
     // 1. LENIS SMOOTH SCROLL, PROGRESS & PARALLAX
@@ -3519,6 +3825,7 @@
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closePaperModal();
+        closeAiDrawer();
         closeMobileMenu();
         const wrap = document.getElementById('river-audio-wrap');
         if (wrap) wrap.classList.remove('open');
@@ -3528,6 +3835,241 @@
       if (e.key === 't' || e.key === 'T') toggleTheme();
       if (e.key === 'm' || e.key === 'M') toggleRiverAudio();
     });
+
+    // ==========================================
+    // 8. HYBRID AI RESUME & JD MATCH ASSISTANT
+    // ==========================================
+    const RESUME_KB = `
+Candidate: Himanshu Gaur (Mumbai, MH & Dehradun, Uttarakhand)
+Current Role (Aug 2026 – Present): Assistant Professor of Economics, SIES (Nerul) College of Arts, Science and Commerce (Autonomous), Navi Mumbai.
+Previous Role (Jul 2025 – Jul 2026): Assistant Professor of Economics, Pillai College of Arts, Commerce & Science (Empowered Autonomous), New Panvel. Mentored 500+ undergraduate & postgraduate students, supervised empirical research projects, taught quantitative/econometrics labs.
+Internship (Jan 2024 – Mar 2024): Finance Content Development Intern, LetsTute, Mumbai (personal finance modules, financial markets, investment behaviour).
+Education:
+- M.A. in Business Economics, SIES College of Arts, Science & Commerce (Autonomous) (Jul 2023 – May 2025), Overall SGPI: 9.71/10 (Sem II: 10.00).
+- B.A. in Economics, ICLES' Motilal Jhunjhunwala College, Vashi (Jul 2019 – Apr 2022), CGPA: 9.39/10.
+Certifications:
+- 2x UGC-NET Qualified in Economics (Dec 2024 & Dec 2025).
+- Python Data Analysis (freeCodeCamp), Data Visualisation with R (Udemy), Statistics for Data Analysis (Udemy), Rural Marketing Diploma (Udemy), Digital Marketing (Google).
+Subjects Taught (6): Business Economics, Microeconomics, Macroeconomics, Indian Economy, International Economics, Econometrics.
+Technical & Teaching Tools: Excel (Advanced, Macros), R, Python (pandas, matplotlib), Econometric Regression (OLS), Time-Series & Forecasting, Hypothesis Testing, ggplot2, Excel Dashboards, GitHub Classroom, Jupyter Notebook, LaTeX, LMS.
+Publications (8):
+1. Financial Literacy among Gen-Z of India (2025, Int. Journal of Arts, Social Sciences and Humanities, Zenodo DOI).
+2. Bread and Circus in Modern India: Welfare Schemes and Voting Behaviour in Emerging Democracies (2024, RG DOI).
+3. The Subscription Economy: A Comparative Study of Consumer Preferences (Jul 2025, IJAIR, RG DOI).
+4. Space Tourism: An Indian Perspective (Jan 2024, Sheth Publishers, ISBN 978-93-5902-875-0).
+5. Mental Accounting and Financial Decisions of Women in Navi Mumbai (2024, ResearchGate).
+6. Socio-Economic Status (SES) and Career Risk-Taking among Generation Z: Implications for Innovation and Opportunity in Emerging Labour Markets (May 2026, with A. A. Kaushal).
+7. Financial Literacy and Investment Behaviour (2026, with M. Kurup, P. Rajpurohit, A. Pramod).
+8. Buy Now, Pay Later (BNPL) vs EMI: A Comparative Analysis of Consumer Payment Preferences in the Digital Credit Ecosystem (2026, with L. Suradkar, I. Rawat, D. Navghare).
+Languages: English (Fluent), Hindi (Fluent), Marathi (Conversational), Garhwali (Native).
+Target Roles: Assistant Professor (Economics/Econometrics/Business Economics), Economic/Policy Research Analyst, Behavioral Economics / Consumer Insights Researcher, Financial Literacy & EdTech Curriculum Lead, Junior Data / Quantitative Analyst (R/Python/Excel).
+`.trim();
+
+    let lastAiTrigger = null;
+
+    function openAiDrawer(tab = 'ask') {
+      lastAiTrigger = document.activeElement;
+      const backdrop = document.getElementById('ai-drawer-backdrop');
+      backdrop.setAttribute('aria-hidden', 'false');
+      backdrop.classList.add('open');
+      switchAiTab(tab);
+      if (lenis) lenis.stop();
+    }
+
+    function closeAiDrawer() {
+      const backdrop = document.getElementById('ai-drawer-backdrop');
+      if (!backdrop || !backdrop.classList.contains('open')) return;
+      backdrop.classList.remove('open');
+      if (lenis) lenis.start();
+      if (lastAiTrigger && typeof lastAiTrigger.focus === 'function') lastAiTrigger.focus();
+      backdrop.setAttribute('aria-hidden', 'true');
+    }
+
+    document.getElementById('ai-drawer-backdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'ai-drawer-backdrop') closeAiDrawer();
+    });
+
+    function switchAiTab(tab) {
+      const isAsk = tab === 'ask';
+      document.getElementById('ai-tab-ask').classList.toggle('active', isAsk);
+      document.getElementById('ai-tab-jd').classList.toggle('active', !isAsk);
+      document.getElementById('ai-tab-ask').setAttribute('aria-selected', String(isAsk));
+      document.getElementById('ai-tab-jd').setAttribute('aria-selected', String(!isAsk));
+      document.getElementById('ai-panel-ask').classList.toggle('active', isAsk);
+      document.getElementById('ai-panel-jd').classList.toggle('active', !isAsk);
+      if (isAsk) {
+        setTimeout(() => document.getElementById('ai-question-input').focus(), 80);
+      } else {
+        setTimeout(() => document.getElementById('ai-jd-input').focus(), 80);
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function appendAiMsg(text, who) {
+      const box = document.getElementById('ai-messages');
+      const div = document.createElement('div');
+      div.className = 'ai-msg ' + who;
+      div.innerHTML = escapeHtml(text).replace(/\n/g, '<br>');
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+      return div;
+    }
+
+    async function callPollinations(systemPrompt, userPrompt) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 9500);
+      try {
+        const res = await fetch('https://text.pollinations.ai/openai', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: controller.signal,
+          body: JSON.stringify({
+            model: 'openai',
+            messages: [
+              { role: 'system', content: systemPrompt },
+              { role: 'user', content: userPrompt }
+            ],
+            temperature: 0.35
+          })
+        });
+        clearTimeout(timer);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        const content = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+        if (!content) throw new Error('Empty response');
+        document.getElementById('ai-engine-badge').textContent = 'Live AI';
+        return content.trim();
+      } catch (err) {
+        clearTimeout(timer);
+        document.getElementById('ai-engine-badge').textContent = 'Local Engine';
+        return null;
+      }
+    }
+
+    function localResumeQA(q) {
+      const s = q.toLowerCase();
+      if (/role|job|suit|career|fit|hire|position|work/.test(s)) {
+        return "Himanshu is strongest for:\n1. Assistant Professor / Lecturer (Economics, Business Economics, Econometrics) — 2× UGC-NET qualified, teaching at SIES (Nerul) & previously Pillai College.\n2. Economic / Public Policy Researcher — 8 publications across financial literacy, welfare economics, and digital credit.\n3. Quantitative / Financial & Consumer Insights Analyst — hands-on R, Python, Excel Macros, OLS regression, and survey design.";
+      }
+      if (/teach|subject|college|sies|pillai|professor|student|experience/.test(s)) {
+        return "Himanshu is currently an Assistant Professor of Economics at SIES (Nerul) College (since Aug 2026), after serving as Assistant Professor at Pillai College (Jul 2025 – Jul 2026) and interning at LetsTute (2024). He has taught 6 core subjects: Business Economics, Microeconomics, Macroeconomics, Indian Economy, International Economics, and Econometrics, mentoring 500+ students.";
+      }
+      if (/tool|skill|python|r\b|excel|econometric|data|tech|stat/.test(s)) {
+        return "His quantitative toolkit includes R (ggplot2), Python (pandas, matplotlib, freeCodeCamp certified), Advanced Excel & Macros, OLS regression, time-series forecasting, hypothesis testing, Jupyter Notebook, GitHub Classroom, and LaTeX.";
+      }
+      if (/paper|publish|research|publication|book|journal|doi/.test(s)) {
+        return "Himanshu has 8 published works: 1 book (Space Tourism: An Indian Perspective, Sheth Publishers) and 7 empirical papers covering Gen-Z Financial Literacy, BNPL vs. EMI digital credit, SES & Career Risk-Taking, Investment Behaviour, Subscription Economy, Women's Mental Accounting in Navi Mumbai, and Welfare & Voting Behaviour.";
+      }
+      if (/edu|degree|sgpi|cgpa|net|ugc|qualif/.test(s)) {
+        return "He holds an M.A. in Business Economics from SIES College (9.71/10 SGPI, Sem II: 10.00), a B.A. in Economics from ICLES' Motilal Jhunjhunwala College (9.39/10 CGPA), and has qualified the UGC-NET in Economics twice (Dec 2024 & Dec 2025).";
+      }
+      if (/contact|email|phone|reach|location|mumbai|dehradun/.test(s)) {
+        return "You can reach Himanshu at cliquehimanshu@gmail.com or +91 7666885207. He is based in Mumbai / Navi Mumbai (with roots in Dehradun, Uttarakhand) and speaks English, Hindi, Marathi, and Garhwali.";
+      }
+      return "Himanshu Gaur is a 2× UGC-NET qualified Assistant Professor of Economics at SIES (Nerul) College (M.A. Business Economics, 9.71 SGPI) with 8 publications and expertise in Econometrics, R, Python, and Behavioural Economics. Ask about his teaching, tools, publications, or switch to 'Check JD Match' to test a specific job description!";
+    }
+
+    function askStarter(text) {
+      document.getElementById('ai-question-input').value = text;
+      submitAiQuestion(new Event('submit'));
+    }
+
+    async function submitAiQuestion(e) {
+      e.preventDefault();
+      const input = document.getElementById('ai-question-input');
+      const btn = document.getElementById('ai-send-btn');
+      const q = input.value.trim();
+      if (!q) return;
+      input.value = '';
+      appendAiMsg(q, 'user');
+      btn.disabled = true;
+      const thinking = appendAiMsg('Thinking...', 'bot');
+
+      const sys = `You are a concise, accurate third-person AI assistant on Himanshu Gaur's academic & professional portfolio. Answer strictly using the facts below. Do not invent credentials. Keep answers under 110 words.\n\n${RESUME_KB}`;
+      const aiReply = await callPollinations(sys, q);
+      thinking.innerHTML = escapeHtml(aiReply || localResumeQA(q)).replace(/\n/g, '<br>');
+      btn.disabled = false;
+    }
+
+    function computeLocalJdMatch(jdText) {
+      const jd = jdText.toLowerCase();
+      const competencies = [
+        { label: 'Teaching & Higher Education (SIES / Pillai)', keys: ['professor', 'lecturer', 'faculty', 'teaching', 'curriculum', 'ugc', 'net', 'academic', 'university', 'college', 'mentoring', 'syllabus'] },
+        { label: 'Economics & Policy Domain (Micro, Macro, Indian & Intl)', keys: ['economics', 'economist', 'microeconomics', 'macroeconomics', 'policy', 'welfare', 'market', 'fiscal', 'monetary', 'business economics'] },
+        { label: 'Econometrics & Quantitative Research', keys: ['econometrics', 'regression', 'ols', 'time-series', 'forecasting', 'hypothesis', 'statistical', 'quantitative', 'empirical', 'survey', 'research'] },
+        { label: 'Data & Technical Stack (Python, R, Excel, LaTeX)', keys: ['python', 'pandas', 'r ', 'ggplot', 'excel', 'macros', 'data analysis', 'visualization', 'visualisation', 'jupyter', 'latex', 'dashboard'] },
+        { label: 'Behavioural & Financial Literacy Research', keys: ['behavioural', 'behavioral', 'financial literacy', 'investment', 'credit', 'bnpl', 'consumer', 'fintech', 'edtech', 'content'] }
+      ];
+      const matched = [];
+      const missing = [];
+      let hits = 0;
+      competencies.forEach((c) => {
+        const found = c.keys.filter((k) => jd.includes(k));
+        if (found.length > 0) {
+          matched.push(c.label);
+          hits += Math.min(2, found.length);
+        } else {
+          missing.push(c.label);
+        }
+      });
+      const extraTools = ['sql', 'tableau', 'power bi', 'phd', 'stata', 'spss'].filter((t) => jd.includes(t));
+      const rawScore = Math.min(96, Math.max(48, 52 + hits * 6 - extraTools.length * 4));
+      return { score: rawScore, matched, extraTools };
+    }
+
+    function fillSampleJd() {
+      document.getElementById('ai-jd-input').value =
+        "Role: Economic & Quantitative Research Analyst\nRequirements: Master's in Economics or Business Economics; strong grasp of econometrics, regression modeling, survey analysis, R or Python, and Advanced Excel. Experience in financial literacy, consumer behaviour, or policy research is a strong plus.";
+    }
+
+    async function analyzeJobDescription() {
+      const jd = document.getElementById('ai-jd-input').value.trim();
+      const out = document.getElementById('ai-jd-result');
+      const btn = document.getElementById('ai-jd-btn');
+      if (!jd) {
+        showToast('Paste a job description first');
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = 'Analyzing...';
+      out.classList.add('show');
+      out.innerHTML = 'Evaluating role alignment against Himanshu Gaur\'s CV...';
+
+      const local = computeLocalJdMatch(jd);
+      const sys = `You are a candid career-fit evaluator for Himanshu Gaur. Given a Job Description and his CV facts, output:\n1) Fit Score (0-100%)\n2) Key Strengths & Matched Evidence (2-3 bullets)\n3) Honest Gaps / Ramp-up Areas (1-2 bullets)\nBe concise (under 140 words), third-person, and strictly factual.\n\n${RESUME_KB}`;
+      const aiSummary = await callPollinations(sys, `Job Description:\n${jd}`);
+
+      if (aiSummary) {
+        out.innerHTML = `
+          <div class="ai-score-row">
+            <strong>Role Alignment Summary</strong>
+            <span class="ai-score-pill">${local.score}% Est. Fit</span>
+          </div>
+          <div>${escapeHtml(aiSummary).replace(/\n/g, '<br>')}</div>
+        `;
+      } else {
+        const matchedHtml = local.matched.length
+          ? local.matched.map((m) => `<li>${escapeHtml(m)}</li>`).join('')
+          : '<li>Analytical reasoning, academic writing & quantitative research</li>';
+        const gapText = local.extraTools.length
+          ? `JD mentions <strong>${escapeHtml(local.extraTools.join(', ').toUpperCase())}</strong> — not explicitly listed on CV, though Himanshu has strong adjacent fluency in R, Python, and OLS econometrics.`
+          : 'No major core gaps; strong transferable alignment across quantitative economics, teaching, and empirical research.';
+        out.innerHTML = `
+          <div class="ai-score-row">
+            <strong>Local Resume Match</strong>
+            <span class="ai-score-pill">${local.score}% Fit</span>
+          </div>
+          <p style="margin-bottom:6px;"><strong>Matched Strengths:</strong></p>
+          <ul style="padding-left:18px; margin-bottom:8px;">${matchedHtml}</ul>
+          <p><strong>Transferable Edge / Notes:</strong> ${gapText}</p>
+        `;
+      }
+      btn.disabled = false;
+      btn.textContent = 'Analyze Role Fit';
+    }
   </script>
 </body>
 </html>
