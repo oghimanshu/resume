@@ -1678,7 +1678,167 @@
         color: #111111 !important;
         text-decoration: none !important;
       }
+      #ats-print-sheet .ats-print-footer {
+        display: flex !important;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 12px;
+        padding-top: 6px;
+        border-top: 1px solid #cccccc;
+        font-size: 7.5pt;
+        color: #555555;
+      }
+      #ats-print-sheet.compact-print {
+        font-size: 8.6pt !important;
+        line-height: 1.34 !important;
+      }
+      #ats-print-sheet.compact-print h1 { font-size: 17pt !important; }
+      #ats-print-sheet.compact-print h2 { margin: 8px 0 4px !important; font-size: 9.2pt !important; }
+      #ats-print-sheet.compact-print .ats-entry { margin-bottom: 4px !important; }
+      #ats-print-sheet.compact-print .ats-pub-list li:nth-child(n+6) { display: none !important; }
     }
+
+    /* On-Screen A4 Print Preview Mode */
+    .ats-print-footer { display: none; }
+    .a4-preview-bar {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 420;
+      background: rgba(23, 26, 36, 0.94);
+      backdrop-filter: blur(12px);
+      color: #F4F5F7;
+      padding: 10px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+    }
+    body.a4-preview-mode {
+      background: #222633 !important;
+      background-image: none !important;
+      overflow-y: auto !important;
+    }
+    body.a4-preview-mode main,
+    body.a4-preview-mode .site-header,
+    body.a4-preview-mode .site-footer,
+    body.a4-preview-mode .paper-grain,
+    body.a4-preview-mode .topo-contours,
+    body.a4-preview-mode .nanda-devi-bg,
+    body.a4-preview-mode .parallax-mountains,
+    body.a4-preview-mode .river-wave-layer,
+    body.a4-preview-mode #ambient-canvas,
+    body.a4-preview-mode .scroll-progress-track,
+    body.a4-preview-mode .floating-top-btn,
+    body.a4-preview-mode .ai-fab {
+      display: none !important;
+    }
+    body.a4-preview-mode .a4-preview-bar { display: flex !important; }
+    body.a4-preview-mode #ats-print-sheet {
+      display: block !important;
+      width: min(210mm, calc(100vw - 24px));
+      margin: 76px auto 40px;
+      padding: 12mm 14mm;
+      background: #ffffff;
+      color: #111111;
+      font-family: 'Inter', Arial, sans-serif;
+      font-size: 9.5pt;
+      line-height: 1.42;
+      border-radius: 6px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.48);
+    }
+    body.a4-preview-mode #ats-print-sheet .ats-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1.5px solid #222222;
+      margin-bottom: 10px;
+    }
+    body.a4-preview-mode #ats-print-sheet .ats-header-text { flex: 1; min-width: 0; }
+    body.a4-preview-mode #ats-print-sheet .ats-header-media { display: none; align-items: center; gap: 10px; flex-shrink: 0; }
+    body.a4-preview-mode #ats-print-sheet.with-photo .ats-header-media,
+    body.a4-preview-mode #ats-print-sheet.with-qr .ats-header-media { display: flex; }
+    body.a4-preview-mode #ats-print-sheet .ats-print-photo { display: none; width: 62px; height: 74px; border-radius: 8px; object-fit: cover; object-position: center 12%; border: 1px solid #cccccc; }
+    body.a4-preview-mode #ats-print-sheet.with-photo .ats-print-photo { display: block; }
+    body.a4-preview-mode #ats-print-sheet .ats-print-qr { display: none; flex-direction: column; align-items: center; text-align: center; font-size: 6.5pt; color: #444444; line-height: 1.2; }
+    body.a4-preview-mode #ats-print-sheet.with-qr .ats-print-qr { display: flex; }
+    body.a4-preview-mode #ats-print-sheet .ats-print-qr svg { width: 54px; height: 54px; border: 1px solid #dddddd; border-radius: 4px; margin-bottom: 2px; }
+    body.a4-preview-mode #ats-print-sheet h1 { font-family: 'Playfair Display', Georgia, serif; font-size: 20pt; font-weight: 700; color: #111111; margin-bottom: 2px; }
+    body.a4-preview-mode #ats-print-sheet .ats-subtitle { font-size: 10.5pt; font-weight: 600; color: #8c1230; margin-bottom: 6px; }
+    body.a4-preview-mode #ats-print-sheet .ats-contact { font-size: 8.5pt; color: #333333; }
+    body.a4-preview-mode #ats-print-sheet h2 { font-size: 10pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #8c1230; border-bottom: 1px solid #cccccc; padding-bottom: 2px; margin: 11px 0 6px; }
+    body.a4-preview-mode #ats-print-sheet .ats-entry { margin-bottom: 7px; }
+    body.a4-preview-mode #ats-print-sheet .ats-row { display: flex; justify-content: space-between; align-items: baseline; font-weight: 600; font-size: 9.5pt; color: #111111; }
+    body.a4-preview-mode #ats-print-sheet .ats-org { font-size: 8.8pt; color: #444444; font-style: italic; margin-bottom: 2px; }
+    body.a4-preview-mode #ats-print-sheet ul { margin: 2px 0 0 15px; padding: 0; }
+    body.a4-preview-mode #ats-print-sheet li { margin-bottom: 2px; color: #222222; }
+    body.a4-preview-mode #ats-print-sheet .ats-print-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; padding-top: 6px; border-top: 1px solid #cccccc; font-size: 7.5pt; color: #555555; }
+    body.a4-preview-mode #ats-print-sheet.compact-print { font-size: 8.6pt; line-height: 1.34; }
+    body.a4-preview-mode #ats-print-sheet.compact-print h1 { font-size: 17pt; }
+    body.a4-preview-mode #ats-print-sheet.compact-print h2 { margin: 8px 0 4px; font-size: 9.2pt; }
+    body.a4-preview-mode #ats-print-sheet.compact-print .ats-entry { margin-bottom: 4px; }
+    body.a4-preview-mode #ats-print-sheet.compact-print .ats-pub-list li:nth-child(n+6) { display: none; }
+
+    .density-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 12px;
+      padding: 4px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+    .density-btn {
+      padding: 7px 10px;
+      border-radius: 7px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .density-btn.active {
+      background: var(--crimson);
+      color: #ffffff;
+    }
+    .kbd-hints {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 14px;
+      margin-top: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+    }
+    .kbd-key {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
+      margin-right: 4px;
+    }
+    .ai-msg-copy {
+      margin-top: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--crimson);
+      cursor: pointer;
+      opacity: 0.85;
+    }
+    .ai-msg-copy:hover { opacity: 1; text-decoration: underline; }
 
     /* ==========================================
        AI RESUME & JD MATCH ASSISTANT
@@ -2496,12 +2656,20 @@
       </div>
 
       <div class="research-controls no-print">
-        <div class="filter-row" id="research-filters" style="margin-bottom:0;">
-          <button onclick="filterPapers('all', this)" class="filter-btn active">All (8)</button>
-          <button onclick="filterPapers('behavioral', this)" class="filter-btn">Behavioral Economics</button>
-          <button onclick="filterPapers('policy', this)" class="filter-btn">Public Policy</button>
-          <button onclick="filterPapers('micro', this)" class="filter-btn">Microeconomics</button>
-          <button onclick="filterPapers('frontier', this)" class="filter-btn">Frontier</button>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <div class="filter-row" id="research-filters" style="margin-bottom:0;">
+            <button onclick="filterPapers('all', this)" class="filter-btn active">All (8)</button>
+            <button onclick="filterPapers('behavioral', this)" class="filter-btn">Behavioral Economics</button>
+            <button onclick="filterPapers('policy', this)" class="filter-btn">Public Policy</button>
+            <button onclick="filterPapers('micro', this)" class="filter-btn">Microeconomics</button>
+            <button onclick="filterPapers('frontier', this)" class="filter-btn">Frontier</button>
+          </div>
+          <div class="filter-row" id="research-year-filters" style="margin-bottom:0;">
+            <button onclick="filterPaperYear('all', this)" class="filter-btn active" style="padding:4px 10px; font-size:0.72rem;">All Years</button>
+            <button onclick="filterPaperYear('2026', this)" class="filter-btn" style="padding:4px 10px; font-size:0.72rem;">2026</button>
+            <button onclick="filterPaperYear('2025', this)" class="filter-btn" style="padding:4px 10px; font-size:0.72rem;">2025</button>
+            <button onclick="filterPaperYear('2024', this)" class="filter-btn" style="padding:4px 10px; font-size:0.72rem;">2024</button>
+          </div>
         </div>
         <input id="research-search" type="search" oninput="searchPapers(this.value)" placeholder="Search title, DOI, or topic..." class="research-search" aria-label="Search research publications" />
       </div>
@@ -2890,10 +3058,13 @@
           <p style="font-family:var(--font-mono); font-size:0.74rem; color:var(--ink-muted); margin-top:12px;">
             Mumbai &amp; Dehradun · <span id="ist-clock" style="color:var(--crimson); font-weight:500;">IST (UTC+5:30)</span>
           </p>
-          <div style="margin-top:16px;" class="no-print">
+          <div style="margin-top:16px; display:flex; flex-wrap:wrap; gap:8px;" class="no-print">
             <button onclick="downloadVCard()" class="btn-secondary" style="min-height:38px; padding:8px 14px; font-size:0.74rem;">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
               <span>Save Contact (.vcf)</span>
+            </button>
+            <button onclick="copyShortBio()" class="btn-secondary" style="min-height:38px; padding:8px 14px; font-size:0.74rem;">
+              <span>Copy 60-Word Bio</span>
             </button>
           </div>
         </div>
@@ -2955,6 +3126,13 @@
           Back to top ↑
         </button>
       </div>
+      <div class="kbd-hints" aria-hidden="true">
+        <span><span class="kbd-key">T</span>Theme</span>
+        <span><span class="kbd-key">M</span>River Audio</span>
+        <span><span class="kbd-key">P</span>Print CV</span>
+        <span><span class="kbd-key">/</span>Search Papers</span>
+        <span><span class="kbd-key">A</span>Ask AI</span>
+      </div>
     </div>
   </footer>
 
@@ -2965,9 +3143,13 @@
         <span id="print-modal-title" style="font-family:var(--font-serif); font-size:1.15rem; font-weight:600; color:var(--ink);">Print / Save CV Format</span>
         <button onclick="closePrintModal()" class="copy-btn" aria-label="Close print options">✕</button>
       </div>
-      <p style="font-size:0.84rem; color:var(--ink-muted); margin-bottom:14px; line-height:1.5;">
-        Choose how your A4 print-ready resume should be formatted:
+      <p style="font-size:0.84rem; color:var(--ink-muted); margin-bottom:10px; line-height:1.5;">
+        Select CV density &amp; header format:
       </p>
+      <div class="density-toggle" role="group" aria-label="CV Page Density">
+        <button id="density-full-btn" onclick="setPrintDensity('full')" class="density-btn active">Full 2-Page Academic</button>
+        <button id="density-compact-btn" onclick="setPrintDensity('compact')" class="density-btn">1-Page Compact</button>
+      </div>
       <div style="display:flex; flex-direction:column; gap:10px;">
         <button onclick="executePrint('photo')" class="print-opt-btn">
           <div>
@@ -2991,6 +3173,23 @@
           <span style="font-family:var(--font-mono); font-size:0.74rem; color:var(--ink-muted); font-weight:600;">Print ↗</span>
         </button>
       </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; padding-top:12px; border-top:1px solid var(--border);">
+        <button onclick="openA4Preview('photo-qr')" class="btn-secondary" style="flex:1; min-height:38px; padding:8px 12px; font-size:0.78rem;">Preview A4 on Screen</button>
+        <button onclick="copyPlainAtsResume()" class="btn-secondary" style="flex:1; min-height:38px; padding:8px 12px; font-size:0.78rem;">Copy Plain-Text ATS</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ON-SCREEN A4 PREVIEW TOOLBAR -->
+  <div id="a4-preview-bar" class="a4-preview-bar no-print" aria-hidden="true">
+    <strong>A4 Print Preview</strong>
+    <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+      <button onclick="setPreviewMode('photo')" class="copy-btn" style="color:#fff; border-color:rgba(255,255,255,0.28);">Photo</button>
+      <button onclick="setPreviewMode('photo-qr')" class="copy-btn" style="color:#fff; border-color:rgba(255,255,255,0.28);">Photo + QR</button>
+      <button onclick="setPreviewMode('ats')" class="copy-btn" style="color:#fff; border-color:rgba(255,255,255,0.28);">Pure ATS</button>
+      <button onclick="togglePreviewDensity()" id="preview-density-btn" class="copy-btn" style="color:#F7B764; border-color:rgba(247,183,100,0.4);">2-Page Full</button>
+      <button onclick="window.print()" class="btn-primary" style="min-height:32px; padding:5px 12px; font-size:0.76rem;">Print / PDF</button>
+      <button onclick="closeA4Preview()" class="copy-btn" style="color:#fff; border-color:rgba(255,255,255,0.28);">Exit ✕</button>
     </div>
   </div>
 
@@ -3061,7 +3260,7 @@
     </div>
 
     <h2>Research &amp; Publications</h2>
-    <ul>
+    <ul class="ats-pub-list">
       <li><strong>Financial Literacy among Gen-Z of India.</strong> <em>International Journal of Arts, Social Sciences and Humanities</em> (2025). DOI: 10.5281/zenodo.19640790</li>
       <li><strong>Bread and Circus in Modern India: Welfare Schemes and Voting Behaviour in Emerging Democracies.</strong> (2024). DOI: 10.13140/RG.2.2.22068.62082</li>
       <li><strong>The Subscription Economy: A Comparative Study of Consumer Preferences.</strong> <em>International Journal of Advanced and Innovative Research</em> (Jul 1, 2025). DOI: 10.13140/RG.2.2.33319.41129</li>
@@ -3085,6 +3284,10 @@
       <li><strong>Technical &amp; Teaching Tools:</strong> Excel (Advanced, Macros), R, Python, Regression Analysis, Time-Series, Forecasting, Hypothesis Testing, ggplot2, Matplotlib, Excel Dashboards, GitHub Classroom, Jupyter Notebook, LMS, Google Scholar, LaTeX.</li>
       <li><strong>Languages:</strong> English (Fluent), Hindi (Fluent), Marathi (Conversational), Garhwali (Native).</li>
     </ul>
+    <div class="ats-print-footer">
+      <span>Himanshu Gaur · Curriculum Vitae</span>
+      <span>oghimanshu.github.io/resume/</span>
+    </div>
   </div>
 
   <!-- FLOATING MOBILE PROGRESS RING BUTTON -->
@@ -3792,6 +3995,7 @@
 
     let activePaperIdx = 0;
     let activeCategory = 'all';
+    let activeYear = 'all';
     let lastModalTrigger = null;
 
     const subjectDescriptions = {
@@ -3844,8 +4048,10 @@
       let visible = 0;
       document.querySelectorAll('.paper-item').forEach((item) => {
         const catMatch = activeCategory === 'all' || item.classList.contains(activeCategory);
+        const dateText = (item.querySelector('.card-date')?.textContent || '');
+        const yearMatch = activeYear === 'all' || dateText.includes(activeYear);
         const textMatch = !q || item.textContent.toLowerCase().includes(q);
-        const show = catMatch && textMatch;
+        const show = catMatch && yearMatch && textMatch;
         item.style.display = show ? 'flex' : 'none';
         if (show) visible++;
       });
@@ -3855,9 +4061,13 @@
 
     function resetResearchFilters() {
       activeCategory = 'all';
+      activeYear = 'all';
       const searchEl = document.getElementById('research-search');
       if (searchEl) searchEl.value = '';
       document.querySelectorAll('#research-filters .filter-btn').forEach((b, i) => {
+        b.classList.toggle('active', i === 0);
+      });
+      document.querySelectorAll('#research-year-filters .filter-btn').forEach((b, i) => {
         b.classList.toggle('active', i === 0);
       });
       applyPaperFilters();
@@ -3866,6 +4076,13 @@
     function filterPapers(category, btn) {
       activeCategory = category;
       document.querySelectorAll('#research-filters .filter-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      applyPaperFilters();
+    }
+
+    function filterPaperYear(year, btn) {
+      activeYear = year;
+      document.querySelectorAll('#research-year-filters .filter-btn').forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
       applyPaperFilters();
     }
@@ -3960,6 +4177,60 @@
     }
 
     let lastPrintTrigger = null;
+    let printDensity = 'full';
+
+    function setPrintDensity(density) {
+      printDensity = density;
+      const sheet = document.getElementById('ats-print-sheet');
+      if (sheet) sheet.classList.toggle('compact-print', density === 'compact');
+      document.getElementById('density-full-btn')?.classList.toggle('active', density === 'full');
+      document.getElementById('density-compact-btn')?.classList.toggle('active', density === 'compact');
+      const pBtn = document.getElementById('preview-density-btn');
+      if (pBtn) pBtn.textContent = density === 'compact' ? '1-Page Compact' : '2-Page Full';
+    }
+
+    function setPreviewMode(mode) {
+      const sheet = document.getElementById('ats-print-sheet');
+      if (!sheet) return;
+      sheet.classList.remove('with-photo', 'with-qr');
+      if (mode === 'photo' || mode === 'photo-qr') sheet.classList.add('with-photo');
+      if (mode === 'photo-qr') sheet.classList.add('with-qr');
+    }
+
+    function openA4Preview(mode) {
+      setPreviewMode(mode);
+      closePrintModal();
+      document.body.classList.add('a4-preview-mode');
+      document.getElementById('a4-preview-bar')?.setAttribute('aria-hidden', 'false');
+      if (lenis) lenis.stop();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function closeA4Preview() {
+      if (!document.body.classList.contains('a4-preview-mode')) return;
+      document.body.classList.remove('a4-preview-mode');
+      document.getElementById('a4-preview-bar')?.setAttribute('aria-hidden', 'true');
+      if (lenis) lenis.start();
+    }
+
+    function togglePreviewDensity() {
+      setPrintDensity(printDensity === 'compact' ? 'full' : 'compact');
+    }
+
+    function copyShortBio() {
+      const bio = "Himanshu Gaur is an Assistant Professor of Economics and Econometrics at SIES (Nerul) College of Arts, Science and Commerce (Autonomous), and a 2× UGC-NET qualified scholar (M.A. Business Economics, 9.71 SGPI). His research spans behavioural economics, financial literacy, digital credit, and public policy, with 8 published papers and a book.";
+      safeCopyText(bio, '60-word faculty bio copied');
+    }
+
+    function copyPlainAtsResume() {
+      const sheet = document.getElementById('ats-print-sheet');
+      if (!sheet) return;
+      const lines = Array.from(sheet.querySelectorAll('h1, .ats-subtitle, .ats-contact, h2, p, .ats-row, .ats-org, li'))
+        .map((el) => el.textContent.replace(/\s+/g, ' ').trim())
+        .filter(Boolean)
+        .join('\n');
+      safeCopyText(lines, 'Plain-text ATS resume copied');
+    }
 
     function triggerPrint() {
       lastPrintTrigger = document.activeElement;
@@ -3985,12 +4256,7 @@
     }
 
     function executePrint(mode) {
-      const sheet = document.getElementById('ats-print-sheet');
-      if (sheet) {
-        sheet.classList.remove('with-photo', 'with-qr');
-        if (mode === 'photo' || mode === 'photo-qr') sheet.classList.add('with-photo');
-        if (mode === 'photo-qr') sheet.classList.add('with-qr');
-      }
+      setPreviewMode(mode);
       closePrintModal();
       showToast('Opening Print / PDF — disable browser headers for clean output');
       setTimeout(() => window.print(), 240);
@@ -4022,6 +4288,7 @@
       if (e.key === 'Escape') {
         closePaperModal();
         closePrintModal();
+        closeA4Preview();
         closeAiDrawer();
         closeMobileMenu();
         const wrap = document.getElementById('river-audio-wrap');
@@ -4031,6 +4298,16 @@
       if (tag === 'input' || tag === 'textarea' || e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.key === 't' || e.key === 'T') toggleTheme();
       if (e.key === 'm' || e.key === 'M') toggleRiverAudio();
+      if (e.key === 'p' || e.key === 'P') { e.preventDefault(); triggerPrint(); }
+      if (e.key === 'a' || e.key === 'A') { e.preventDefault(); openAiDrawer('ask'); }
+      if (e.key === '/') {
+        e.preventDefault();
+        const searchEl = document.getElementById('research-search');
+        if (searchEl) {
+          searchEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          setTimeout(() => searchEl.focus(), 220);
+        }
+      }
     });
 
     // ==========================================
@@ -4174,6 +4451,16 @@ Target Roles: Assistant Professor (Economics/Econometrics/Business Economics), E
       submitAiQuestion(new Event('submit'));
     }
 
+    function setBotMsgWithCopy(el, text) {
+      el.innerHTML = `<div>${escapeHtml(text).replace(/\n/g, '<br>')}</div>`;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ai-msg-copy';
+      btn.textContent = 'Copy answer';
+      btn.onclick = () => safeCopyText(text, 'AI answer copied');
+      el.appendChild(btn);
+    }
+
     async function submitAiQuestion(e) {
       e.preventDefault();
       const input = document.getElementById('ai-question-input');
@@ -4187,7 +4474,7 @@ Target Roles: Assistant Professor (Economics/Econometrics/Business Economics), E
 
       const sys = `You are a concise, accurate third-person AI assistant on Himanshu Gaur's academic & professional portfolio. Answer strictly using the facts below. Do not invent credentials. Keep answers under 110 words.\n\n${RESUME_KB}`;
       const aiReply = await callPollinations(sys, q);
-      thinking.innerHTML = escapeHtml(aiReply || localResumeQA(q)).replace(/\n/g, '<br>');
+      setBotMsgWithCopy(thinking, aiReply || localResumeQA(q));
       btn.disabled = false;
     }
 
@@ -4246,6 +4533,7 @@ Target Roles: Assistant Professor (Economics/Econometrics/Business Economics), E
             <span class="ai-score-pill">${local.score}% Est. Fit</span>
           </div>
           <div>${escapeHtml(aiSummary).replace(/\n/g, '<br>')}</div>
+          <button type="button" onclick="safeCopyText(document.getElementById('ai-jd-result').innerText, 'JD Fit summary copied')" class="ai-msg-copy">Copy JD Fit Summary</button>
         `;
       } else {
         const matchedHtml = local.matched.length
@@ -4262,6 +4550,7 @@ Target Roles: Assistant Professor (Economics/Econometrics/Business Economics), E
           <p style="margin-bottom:6px;"><strong>Matched Strengths:</strong></p>
           <ul style="padding-left:18px; margin-bottom:8px;">${matchedHtml}</ul>
           <p><strong>Transferable Edge / Notes:</strong> ${gapText}</p>
+          <button type="button" onclick="safeCopyText(document.getElementById('ai-jd-result').innerText, 'JD Fit summary copied')" class="ai-msg-copy">Copy JD Fit Summary</button>
         `;
       }
       btn.disabled = false;
