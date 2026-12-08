@@ -725,31 +725,61 @@
     }
     .hero-links a:hover { color: var(--crimson); }
 
-    /* Sleek Glassmorphic Editorial Portrait Frame */
+    /* Archival Scholar Card (Subtle Allen & Ginter / Editorial Inspiration + 3D Flip) */
     .portrait-card {
       position: relative;
-      background: var(--surface);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--glass-border);
-      border-radius: 22px;
-      padding: 10px;
       max-width: 288px;
       margin: 0 auto;
-      box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.32);
-      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+      perspective: 1100px;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
       will-change: transform;
     }
     @media (min-width: 768px) {
       .portrait-card { margin: 0 0 0 auto; }
     }
+    .portrait-flip-inner {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .portrait-card.flipped .portrait-flip-inner {
+      transform: rotateY(180deg);
+    }
+    .portrait-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 10px;
+      box-shadow: var(--shadow), inset 0 0 0 1px rgba(194, 125, 44, 0.24);
+      display: flex;
+      flex-direction: column;
+    }
+    .portrait-back {
+      transform: rotateY(180deg);
+      background: var(--surface-solid);
+      padding: 16px;
+      justify-content: space-between;
+      border: 1px solid var(--crimson-border);
+      box-shadow: var(--shadow), inset 0 0 0 3px var(--surface-solid), inset 0 0 0 4px rgba(194, 125, 44, 0.32);
+    }
     .portrait-wrap {
       position: relative;
-      aspect-ratio: 4 / 5;
-      border-radius: 14px;
+      flex: 1;
+      min-height: 0;
+      border-radius: 13px;
       overflow: hidden;
       background: var(--bg);
-      border: 1px solid rgba(194, 125, 44, 0.22);
+      border: 1px solid rgba(194, 125, 44, 0.34);
     }
     .portrait-wrap::after {
       content: "";
@@ -758,7 +788,7 @@
       pointer-events: none;
       background:
         radial-gradient(circle at 50% 35%, transparent 56%, rgba(23, 26, 36, 0.22) 100%),
-        linear-gradient(to top, rgba(23, 26, 36, 0.42) 0%, transparent 32%);
+        linear-gradient(to top, rgba(23, 26, 36, 0.44) 0%, transparent 34%);
     }
     .portrait-wrap img {
       width: 100%;
@@ -769,7 +799,45 @@
       filter: saturate(0.92) contrast(1.03);
       transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .portrait-card:hover .portrait-wrap img { transform: scale(1.09); }
+    .portrait-card:not(.flipped):hover .portrait-wrap img { transform: scale(1.09); }
+    .portrait-top-bar {
+      position: absolute;
+      top: 9px;
+      left: 9px;
+      right: 9px;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+    .portrait-archival-tag {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(23, 26, 36, 0.64);
+      backdrop-filter: blur(8px);
+      color: #F7B764;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .portrait-flip-hint {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(23, 26, 36, 0.64);
+      backdrop-filter: blur(8px);
+      color: #F4F5F7;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    .portrait-card:hover .portrait-flip-hint {
+      border-color: #F7B764;
+      color: #F7B764;
+    }
     .portrait-pill {
       position: absolute;
       left: 10px;
@@ -782,7 +850,7 @@
       gap: 8px;
       padding: 7px 12px;
       border-radius: 999px;
-      background: rgba(23, 26, 36, 0.68);
+      background: rgba(23, 26, 36, 0.7);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.18);
@@ -796,6 +864,52 @@
       font-weight: 600;
       white-space: nowrap;
     }
+    .scholar-back-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .scholar-back-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .scholar-stat {
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(194, 125, 44, 0.06);
+      border: 1px solid var(--border);
+    }
+    .scholar-stat-val {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--crimson);
+      line-height: 1.1;
+    }
+    .scholar-stat-lbl {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-top: 2px;
+    }
+    .scholar-meta-list {
+      font-size: 0.74rem;
+      line-height: 1.48;
+      color: var(--ink-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .scholar-meta-list strong { color: var(--ink); font-weight: 600; }
 
     /* 4-Stat Strip */
     .stat-strip {
@@ -2306,12 +2420,58 @@
         </div>
 
         <div class="hero-anim hero-delay-2">
-          <div id="portrait-card" class="portrait-card">
-            <div class="portrait-wrap">
-              <img src="profile.png" alt="Himanshu Gaur" />
-              <div class="portrait-pill">
-                <span>SIES (Nerul)</span>
-                <span class="tag">2× UGC-NET</span>
+          <div id="portrait-card" class="portrait-card" role="button" tabindex="0" aria-pressed="false" aria-label="Archival Scholar Card — click or press Enter to flip for academic dossier" onclick="togglePortraitFlip()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();togglePortraitFlip();}">
+            <div class="portrait-flip-inner">
+              <!-- FRONT FACE -->
+              <div class="portrait-face portrait-front">
+                <div class="portrait-wrap">
+                  <img src="profile.png" alt="Himanshu Gaur" />
+                  <div class="portrait-top-bar">
+                    <span class="portrait-archival-tag">FACULTY · ECON</span>
+                    <span class="portrait-flip-hint">Dossier ↻</span>
+                  </div>
+                  <div class="portrait-pill">
+                    <span>SIES (Nerul)</span>
+                    <span class="tag">2× UGC-NET</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- BACK FACE -->
+              <div class="portrait-face portrait-back">
+                <div class="scholar-back-head">
+                  <div>
+                    <div style="font-family:var(--font-mono); font-size:0.62rem; letter-spacing:0.08em; color:var(--crimson); text-transform:uppercase;">Archival Dossier</div>
+                    <div style="font-family:var(--font-serif); font-size:1.05rem; font-weight:700; color:var(--ink);">Himanshu Gaur</div>
+                    <div style="font-size:0.74rem; color:var(--ink-muted);">Assistant Professor · Economics</div>
+                  </div>
+                  <span class="copy-btn" style="font-size:0.66rem; padding:3px 8px;">Front ↻</span>
+                </div>
+
+                <div class="scholar-back-grid">
+                  <div class="scholar-stat">
+                    <div class="scholar-stat-val">2×</div>
+                    <div class="scholar-stat-lbl">UGC-NET</div>
+                  </div>
+                  <div class="scholar-stat">
+                    <div class="scholar-stat-val">8</div>
+                    <div class="scholar-stat-lbl">Published Works</div>
+                  </div>
+                  <div class="scholar-stat">
+                    <div class="scholar-stat-val">6</div>
+                    <div class="scholar-stat-lbl">Core Subjects</div>
+                  </div>
+                  <div class="scholar-stat">
+                    <div class="scholar-stat-val">500+</div>
+                    <div class="scholar-stat-lbl">Mentored</div>
+                  </div>
+                </div>
+
+                <div class="scholar-meta-list">
+                  <div><strong>Institution:</strong> SIES (Nerul), Autonomous</div>
+                  <div><strong>Focus:</strong> Econometrics · Behavioural · Policy</div>
+                  <div><strong>Toolkit:</strong> R · Python · LaTeX · OLS</div>
+                </div>
               </div>
             </div>
           </div>
@@ -3656,10 +3816,19 @@
     // ==========================================
     // 3. DESKTOP 3D PORTRAIT TILT
     // ==========================================
+    function togglePortraitFlip() {
+      const card = document.getElementById('portrait-card');
+      if (!card) return;
+      const flipped = card.classList.toggle('flipped');
+      card.setAttribute('aria-pressed', String(flipped));
+      if (flipped) card.style.transform = '';
+    }
+
     (function initPortraitTilt() {
       const card = document.getElementById('portrait-card');
       if (!card || !window.matchMedia('(hover: hover)').matches) return;
       card.addEventListener('mousemove', (e) => {
+        if (card.classList.contains('flipped')) return;
         const rect = card.getBoundingClientRect();
         const x = (e.clientX - rect.left) / rect.width - 0.5;
         const y = (e.clientY - rect.top) / rect.height - 0.5;
